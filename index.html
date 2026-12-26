@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pattern Book — 74 covers, one network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eceff3;
+        --surface: #f7f9fb;
+        --surface-2: #ffffff;
+        --ink: #131a26;
+        --ink-soft: #3d4a5f;
+        --ink-faint: #6b7a90;
+        --line: #c9d3df;
+        --line-strong: #a9b8ca;
+        --accent: #b45309;
+        --accent-ink: #92400e;
+        --accent-soft: rgba(180, 83, 9, 0.12);
+        --stage-bg: #101623;
+        --stage-star: rgba(190, 214, 245, 0.55);
+        --node-md: #0369a1;
+        --node-gal: #0f766e;
+        --node-qy: #6d28d9;
+        --node-or: #b45309;
+        --node-ext: #8a97a8;
+        --chip-bg: #ffffff;
+        --shadow: 0 10px 30px rgba(19, 26, 38, 0.14);
+        --panel-bg: rgba(247, 249, 251, 0.97);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #04060c;
+          --surface: #0a0f1a;
+          --surface-2: #0d1422;
+          --ink: #e8edf5;
+          --ink-soft: #b3c0d4;
+          --ink-faint: #71809a;
+          --line: #1d293e;
+          --line-strong: #2c3d59;
+          --accent: #f0a83e;
+          --accent-ink: #f5c06a;
+          --accent-soft: rgba(240, 168, 62, 0.14);
+          --stage-bg: #05080f;
+          --node-md: #4cc3ff;
+          --node-gal: #2fe0c8;
+          --node-qy: #b79aff;
+          --node-or: #ffb03a;
+          --node-ext: #7c8ea6;
+          --chip-bg: #0d1524;
+          --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+          --panel-bg: rgba(9, 14, 24, 0.97);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); }
+      button { font: inherit; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      header { padding: 44px 0 26px; }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent-ink); margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-weight: 600; font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.06; margin: 0 0 16px; letter-spacing: -0.01em;
+      }
+      .lede { max-width: 72ch; font-size: 17px; color: var(--ink-soft); margin: 0; }
+      .lede strong { color: var(--ink); font-weight: 600; }
+      .stats {
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        gap: 1px; background: var(--line);
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        margin: 28px 0 0;
+      }
+      .stat { background: var(--surface); padding: 14px 16px 12px; }
+      .stat .v {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        font-size: 24px; line-height: 1.1; display: block;
+      }
+      .stat .l { font-size: 12.5px; color: var(--ink-faint); display: block; margin-top: 4px; line-height: 1.35; }
+
+      section { padding: 26px 0 8px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      h2 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; margin: 0;
+      }
+      .sec-sub { color: var(--ink-soft); max-width: 78ch; margin: 4px 0 18px; font-size: 15.5px; }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+      .search {
+        flex: 1 1 220px; min-width: 180px; display: flex; align-items: center; gap: 8px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 0 12px;
+      }
+      .search svg { flex: none; color: var(--ink-faint); }
+      .search input {
+        flex: 1; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-size: 15px; padding: 10px 0; outline: none; min-width: 0;
+      }
+      .search input::placeholder { color: var(--ink-faint); }
+      .toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tgl {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft);
+        border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 500;
+        cursor: pointer;
+      }
+      .tgl:hover { border-color: var(--line-strong); color: var(--ink); }
+      .tgl[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+      .tgl:focus-visible, .chip:focus-visible, .jump:focus-visible, .idx-row:focus-visible,
+      .tl-dot:focus-visible, .cov-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 12px; }
+      .chips .chips-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em;
+        text-transform: uppercase; color: var(--ink-faint); align-self: center; margin-right: 2px;
+      }
+      .chip {
+        border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink-soft);
+        border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer;
+        display: inline-flex; gap: 6px; align-items: baseline;
+      }
+      .chip .ct { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+      .chip:hover { border-color: var(--line-strong); color: var(--ink); }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip[aria-pressed="true"] .ct { color: inherit; opacity: .65; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 12px; font-size: 13px; }
+      .legend .lg {
+        display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+        background: none; border: 0; padding: 3px 2px; color: var(--ink-soft);
+      }
+      .legend .lg .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+      .legend .lg .rg { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+      .legend .lg[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+      .legend .hint { margin-left: auto; font-size: 12.5px; color: var(--ink-faint); }
+
+      .stage {
+        position: relative; border-radius: 14px; overflow: hidden;
+        background: var(--stage-bg);
+        border: 1px solid var(--line-strong);
+        height: min(74vh, 760px); min-height: 460px;
+        touch-action: none;
+      }
+      .stage::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          radial-gradient(1px 1px at 12% 22%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 68% 12%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 84% 46%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 33% 64%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 52% 84%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 91% 78%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 45% 38%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 6% 88%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 76% 66%, var(--stage-star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 24% 45%, var(--stage-star) 50%, transparent 51%);
+        opacity: .5;
+      }
+      #graph { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+      #graph.dragging { cursor: grabbing; }
+      .tooltip {
+        position: absolute; pointer-events: none; z-index: 5;
+        background: var(--panel-bg); color: var(--ink);
+        border: 1px solid var(--line-strong); border-radius: 8px;
+        padding: 7px 10px; font-size: 12.5px; line-height: 1.4;
+        box-shadow: var(--shadow); max-width: 260px; display: none;
+      }
+      .tooltip .tt-n { font-family: "IBM Plex Mono", monospace; color: var(--accent-ink); font-weight: 600; }
+      .tooltip .tt-d { color: var(--ink-faint); font-size: 11.5px; }
+      .stage-note {
+        position: absolute; left: 12px; bottom: 10px; z-index: 4; pointer-events: none;
+        font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        color: rgba(205, 220, 245, .55); letter-spacing: .04em;
+      }
+
+      .panel {
+        position: absolute; top: 0; right: 0; bottom: 0; width: min(382px, 92%);
+        z-index: 6; background: var(--panel-bg);
+        border-left: 1px solid var(--line-strong);
+        transform: translateX(102%); transition: transform .28s cubic-bezier(.32,.72,.28,1);
+        display: flex; flex-direction: column;
+      }
+      .panel.open { transform: translateX(0); }
+      .panel-scroll { overflow-y: auto; padding: 20px 20px 26px; flex: 1; }
+      .panel-close {
+        position: absolute; top: 10px; right: 12px; z-index: 2;
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft);
+        cursor: pointer; font-size: 17px; line-height: 1;
+      }
+      .panel-close:hover { color: var(--ink); border-color: var(--line-strong); }
+      .p-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding-right: 34px; }
+      .p-num { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px; color: var(--accent-ink); }
+      .p-era {
+        font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+        border: 1px solid; border-radius: 999px; padding: 2px 9px;
+      }
+      .p-date { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); }
+      .p-title { font-family: "IBM Plex Serif", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.25; margin: 0 0 10px; }
+      .p-badge {
+        display: inline-block; font-size: 12px; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent-ink);
+        border: 1px solid var(--accent); border-radius: 6px; padding: 3px 9px; margin: 0 4px 10px 0;
+      }
+      .p-badge.grey { background: transparent; border-color: var(--line-strong); color: var(--ink-soft); }
+      .p-desc { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px; }
+      .p-cap { font-size: 13px; color: var(--ink-faint); font-style: italic; margin: -6px 0 14px; }
+      .p-h {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--ink-faint); margin: 18px 0 8px;
+      }
+      .tagrow { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag {
+        font-size: 12.5px; border: 1px solid var(--line); background: var(--surface-2);
+        padding: 3px 9px; border-radius: 999px; color: var(--ink-soft);
+      }
+      button.tag { cursor: pointer; font: inherit; }
+      button.tag:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .swatches { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+      .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-strong); flex: none; }
+      .sw-label { font-size: 12.5px; color: var(--ink-faint); }
+      .p-style { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+      .rxrow { display: flex; gap: 18px; flex-wrap: wrap; }
+      .rx .rv { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 17px; display: block; line-height: 1.15; }
+      .rx .rl { font-size: 11.5px; color: var(--ink-faint); }
+      .linklist { list-style: none; margin: 0; padding: 0; }
+      .linklist li { margin: 0 0 5px; font-size: 13.5px; }
+      .cov-link {
+        display: flex; gap: 9px; align-items: baseline; width: 100%; text-align: left;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+        padding: 7px 10px; cursor: pointer; color: var(--ink); font-size: 13px; margin-bottom: 5px;
+      }
+      .cov-link:hover { border-color: var(--accent); }
+      .cov-link .cn { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--accent-ink); flex: none; }
+      .cov-link .ct2 { flex: 1; min-width: 0; }
+      .cov-link .cd { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); flex: none; }
+      .cov-link .mutual { font-size: 11px; color: var(--ink-faint); flex: none; }
+      .ext-link {
+        display: block; background: transparent; border: 1px dashed var(--line-strong); border-radius: 8px;
+        padding: 7px 10px; font-size: 13px; color: var(--ink-soft); margin-bottom: 5px;
+      }
+      .fb-btn {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+        background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600;
+        font-size: 14px; padding: 10px 16px; border-radius: 8px;
+      }
+      .fb-btn:hover { opacity: .88; }
+      .p-empty { font-size: 13px; color: var(--ink-faint); margin: 0; }
+
+      .tl-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px 10px; }
+      .tl-rows { position: relative; }
+      .tl-rowlabel {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--ink-faint);
+        position: absolute; left: 0; width: 108px; text-align: right; padding-right: 10px;
+        transform: translateY(-50%); white-space: nowrap; overflow: hidden;
+      }
+      .tl-field { position: relative; margin-left: 116px; }
+      .tl-band { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); }
+      .tl-dot {
+        position: absolute; width: 11px; height: 11px; border-radius: 50%;
+        border: 2px solid var(--surface); padding: 0; cursor: pointer;
+        transform: translate(-50%, -50%); z-index: 2;
+      }
+      .tl-dot.sel { box-shadow: 0 0 0 2px var(--accent); z-index: 4; }
+      .tl-years { position: relative; margin-left: 116px; height: 22px; margin-top: 8px; border-top: 1px solid var(--line); }
+      .tl-year {
+        position: absolute; top: 4px; transform: translateX(-50%);
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint);
+      }
+
+      .patterns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .pattern { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 18px; }
+      .pattern .pn { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent-ink); font-weight: 600; letter-spacing: .1em; }
+      .pattern h3 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 20px; font-weight: 600; margin: 6px 0 8px; line-height: 1.25; }
+      .pattern p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); }
+      .pattern p strong { color: var(--ink); }
+      .jumps { display: flex; flex-wrap: wrap; gap: 6px; }
+      .jump {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft);
+        border-radius: 6px; padding: 4px 9px; cursor: pointer;
+      }
+      .jump:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+      .idx-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+      .idx-tools label { font-size: 13.5px; color: var(--ink-soft); }
+      .idx-tools select {
+        font: inherit; font-size: 14px; color: var(--ink);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+      }
+      .idx-count { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+      .idx-list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+      .idx-row {
+        display: flex; gap: 12px; align-items: baseline; width: 100%; text-align: left;
+        padding: 10px 16px; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+        cursor: pointer; color: var(--ink);
+      }
+      .idx-row:last-child { border-bottom: 0; }
+      .idx-row:hover { background: var(--surface-2); }
+      .idx-row.sel { background: var(--accent-soft); }
+      .idx-n { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px; color: var(--accent-ink); width: 38px; flex: none; }
+      .idx-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+      .idx-t { flex: 1; min-width: 0; font-size: 14.5px; }
+      .idx-t .idx-cap { display: block; font-size: 12px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .idx-d { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); flex: none; }
+      .idx-deg { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); flex: none; min-width: 74px; text-align: right; }
+      .idx-none { padding: 22px 16px; color: var(--ink-faint); font-size: 14px; }
+
+      footer { padding: 34px 0 44px; margin-top: 26px; border-top: 1px solid var(--line); }
+      footer p { font-size: 13px; color: var(--ink-faint); max-width: 80ch; margin: 0 0 8px; }
+
+      @media (max-width: 860px) {
+        .patterns { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .stats .stat:last-child { grid-column: span 2; }
+      }
+      @media (max-width: 640px) {
+        header { padding-top: 30px; }
+        .stage { height: 62vh; min-height: 420px; border-radius: 10px; }
+        .panel {
+          top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 62%;
+          border-left: 0; border-top: 1px solid var(--line-strong);
+          transform: translateY(103%);
+        }
+        .panel.open { transform: translateY(0); }
+        .tl-rowlabel { display: none; }
+        .tl-field, .tl-years { margin-left: 0; }
+        .idx-deg { display: none; }
+        .idx-t .idx-cap { white-space: normal; overflow: visible; text-overflow: clip; }
+        .legend .hint { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .panel { transition: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="kicker">A Facebook cover-photo album, mapped as a network</p>
+        <h1>The Pattern Book</h1>
+        <p class="lede">
+          For thirteen years, Jacob kept a second, quieter Facebook inside his profile cover.
+          Each of the <strong>74 covers</strong> is annotated in its own comments — and every visible
+          comment is his: Spotify tracks, Wikipedia rabbit holes, and links pointing at other covers
+          in the album. Followed end to end, those footnotes form a web of
+          <strong>200 cross-links</strong> that jumps decades and subjects without ever settling into a
+          timeline. This page draws the album the way it was built: as a network, not a narrative.
+          Click any node to read the cover and follow its threads.
+        </p>
+        <div class="stats">
+          <div class="stat"><span class="v">74</span><span class="l">cover photos, May 2012 to Jan 2025</span></div>
+          <div class="stat"><span class="v">13 yrs</span><span class="l">of collecting, across four distinct eras</span></div>
+          <div class="stat"><span class="v">200</span><span class="l">comment cross-links between covers</span></div>
+          <div class="stat"><span class="v">883</span><span class="l">comments counted — every visible one is his own footnote</span></div>
+          <div class="stat"><span class="v">#36 ×14</span><span class="l">the Bender vinyl record, referenced more than any other cover</span></div>
+        </div>
+      </header>
+
+      <main>
+        <section aria-label="Network map">
+          <div class="toolbar">
+            <label class="search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="search" type="search" placeholder="Search titles, motifs, styles…" aria-label="Search covers" autocomplete="off" />
+            </label>
+            <div class="toggles">
+              <button class="tgl" id="tgl-edges" aria-pressed="true">Cross-links</button>
+              <button class="tgl" id="tgl-labels" aria-pressed="false">Titles</button>
+              <button class="tgl" id="tgl-reset">Reset view</button>
+            </div>
+          </div>
+          <div class="chips" id="family-chips" role="group" aria-label="Filter by motif family"></div>
+          <div class="legend" id="era-legend" aria-label="Eras"></div>
+          <div class="stage" id="stage">
+            <canvas id="graph"></canvas>
+            <div class="tooltip" id="tooltip" role="status"></div>
+            <div class="stage-note">drag to pan · scroll to zoom · click a node</div>
+            <aside class="panel" id="panel" aria-label="Cover details"></aside>
+          </div>
+        </section>
+
+        <section aria-label="Timeline">
+          <div class="sec-head"><h2>Thirteen years, no wavelength</h2></div>
+          <p class="sec-sub">
+            Laid out by date, the album refuses to become a story. LOST stills sit next to particle-detector
+            photographs; a six-year quiet stretch holds only eight covers; then the AI-generated era arrives
+            all at once. The chronology is real — the meaning just isn't stored in it. Click a dot to open
+            that cover in the map.
+          </p>
+          <div class="tl-box"><div class="tl-rows" id="tl-rows"></div><div class="tl-years" id="tl-years"></div></div>
+        </section>
+
+        <section aria-label="Patterns">
+          <div class="sec-head"><h2>Patterns in the noise</h2></div>
+          <p class="sec-sub">
+            Eight structures surfaced when every image, caption, comment, and link in the album was
+            cataloged and cross-checked. Each one names the covers that prove it — tap a cover number
+            to jump to it in the map.
+          </p>
+          <div class="patterns" id="patterns"></div>
+        </section>
+
+        <section aria-label="All covers">
+          <div class="sec-head"><h2>Every cover, in album order</h2></div>
+          <p class="sec-sub">
+            The full catalog: newest first, as the album presents it. Thirteen covers were never linked
+            to or from any other — loose threads, still waiting for a footnote.
+          </p>
+          <div class="idx-tools">
+            <label for="idx-sort">Sort</label>
+            <select id="idx-sort">
+              <option value="album">Album order (newest first)</option>
+              <option value="oldest">Oldest first</option>
+              <option value="linked">Most connected</option>
+              <option value="reacted">Most reactions</option>
+            </select>
+            <span class="idx-count" id="idx-count"></span>
+          </div>
+          <div class="idx-list" id="idx-list"></div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Cataloged in October 2026 from the Cover Photos album: image descriptions, captions, comment
+          text, and links were read cover by cover, and every cross-link was resolved against the album
+          itself. The four small grey nodes are photos his comments point to that live outside this album,
+          shown as external references rather than dropped. Node size counts a cover's total connections
+          (links in plus links out); arrows follow the direction of the comment link. One honesty note:
+          Facebook's logged-out view hid some comment batches during the crawl, so comment counts reflect
+          what was visible — every visible comment was his.
+        </p>
+        <p>
+          This is a snapshot, not a feed — nothing here updates on its own. “View on Facebook” opens the
+          original photo; tracks and articles link out to Spotify and Wikipedia.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      var PB = {"photos":[{"n":1,"fbid":"9289796821060187","date":"2025-01-25","title":"A Graffiti Future Story","cap":"13 years, 74 Cover Photos. Image Source: ChatGPT 4o with DALL·E","desc":"AI graffiti art on concrete wall at night; 3D chrome lettering 'A GRAFFITI FUTURE STORY' in neon green/pink/blue; two drones with magenta glowing rings; city buildings behind; gears, circuit lines, glowing orbs, diamonds.","motifs":["graffiti","text-in-image","drones","city","circuits","orbs"],"fams":["circles","grids","structures","text"],"palette":["neon pink","teal","green","gold"],"style":"AI digital art","era":"Machine Dreams","rx":{"like":2,"love":2},"shares":2,"nc":11,"wiki":["Heptapod_languages"],"other":["google search 'grammatical perspective breaking fourth wall'","media/set a.409829172390374","media/set a.659324990774123"],"tracks":[{"id":"4qLERY7T00CgNnwFCWI11f","t":"Urotdukidoji - Instrumental"},{"id":"1wqjdLAXCovvhByDELpgyy","t":"A Quiet Place"}],"ext":["x1"],"cur":false},{"n":2,"fbid":"9136090063097531","date":"2024-12-27","title":"Back to the Future: The Card Game (Looney Labs)","cap":"looneylabs.com/games/back-future-card-game","desc":"Steampunk flying steam locomotive speeding forward; glowing headlights, lightning bolts beneath, blue motion streaks, flame from smokestack, red wing-like structure.","motifs":["train","locomotive","lightning","flight","Back to the Future","steampunk"],"fams":["transport"],"palette":["blue","black","gold","white"],"style":"digital illustration","era":"Machine Dreams","rx":{"like":1},"shares":1,"nc":10,"wiki":[],"other":["northropgrumman.com lunar railroad"],"tracks":[{"id":"5C0n4LudHaceseSa1XwW5L","t":"Sam I Am - Samuel R. Jankis Original mix"},{"id":"6GEtO1CmseohGNJueUTCk8","t":"Ringing Temple (Decreased Version) + Journey - Mix Cut"}],"ext":[],"cur":false},{"n":3,"fbid":"9136078229765381","date":"2024-12-27","title":"Pale Blue Dot (Voyager 1, 1990, NASA)","cap":"en.wikipedia.org/wiki/Pale_Blue_Dot","desc":"Pale Blue Dot astrophoto: near-black image, faint diagonal light bands, tiny pale dot (Earth) in a sunbeam.","motifs":["space","Earth","sunbeam","NASA","astrophotography"],"fams":["space"],"palette":["black","gray","faint green/pink"],"style":"astrophotography","era":"Machine Dreams","rx":{"like":5,"wow":2},"shares":1,"nc":10,"wiki":["Garry's_Mod"],"other":["Sibylle Baier bio text","clip.cafe Ad Astra quote"],"tracks":[{"id":"2qXemKePnDIARcuT9FODW1","t":"Episode 1"},{"id":"61EOCM7gO9689jcDPm8CJj","t":"Says Elliott"},{"id":"7LZ3dPToDreHfgsHjY2gK4","t":"Dacoit Duel"},{"id":"7qkv79RK1ESgjeEgUdcGj8","t":"Ping Island/Lightning Strike Rescue Op"}],"ext":[],"cur":false},{"n":4,"fbid":"8693426750697200","date":"2024-10-14","title":"Resurrection of Gaia - Desktopography 2012, by billelis","cap":"deviantart link","desc":"Vibrant green tree inside glowing translucent blue-white spherical portal; dark cosmic background, swirling blue energy, concentric ring symbols; reflective grid floor.","motifs":["tree","sphere","portal","cosmos","rings","grid"],"fams":["circles","grids","space"],"palette":["green","blue","white","black"],"style":"digital art","era":"Machine Dreams","rx":{"like":2},"shares":4,"nc":15,"wiki":["Bonshō","High_striker","Jacquemart_(bellstriker)","Aleatoric_music","Macintosh_128K"],"other":["youtube Iron Man 2 clip","youtube Oasis demo 1992","pbs.org/remixed","academia.edu digital literature"],"tracks":[{"id":"7A83Us2DWpj8RKVCsatb3Y","t":"Hauntropolis Spectral Poppycock"},{"id":"4DlXvBJ5BHYHF4qad25DNZ","t":"The Great Refusal"}],"ext":[],"cur":false},{"n":5,"fbid":"8355081711198374","date":"2024-09-04","title":"(no caption) ChatGPT 4o + DALL·E, prompt 'Generate an image of clouds.'","cap":"Generated 2024-09-04","desc":"AI cloudscape from above; bright starburst sun upper right; wispy cirrus, towering cumulus with golden sunbeams.","motifs":["clouds","sun","sky","sunbeams"],"fams":["space"],"palette":["white","blue","gold"],"style":"AI digital art","era":"Machine Dreams","rx":{"like":6},"shares":2,"nc":15,"wiki":["Cloud_computing_architecture"],"other":["youtube embed l6RmONQI2k8"],"tracks":[{"id":"6kYfkZMRWI6t0dvfHilSv3","t":"Take Ur Time"}],"ext":[],"cur":false},{"n":6,"fbid":"8254116637961549","date":"2024-08-18","title":"Mars Transition, by Daein Ballard (2006)","cap":"wikipedia File:MarsTransition.jpg; Phobos discovery note","desc":"Four planets in a row showing Mars terraforming: red barren Mars to green/blue Earth-like planet.","motifs":["Mars","planets","terraforming","space","transformation sequence"],"fams":["space"],"palette":["rust red","brown","green","blue","black"],"style":"digital illustration","era":"Machine Dreams","rx":{"like":5},"shares":3,"nc":13,"wiki":["Terraform_(software)"],"other":["forbes.com.au Mars water","youtube Cyrano de Bergerac Voyage to the Moon","youtube Coldplay Don't Panic","youtube Atlas Partners in Parkour"],"tracks":[{"id":"1Tr4K5MU5XYE44umXGDndd","t":"Once in a Lifetime"},{"id":"0T4CjroZ344tQbnFAfo1Ts","t":"Doctor Atomic Symphony: I. The Laboratory"},{"id":"0HYovXUSw1wR4nWqlAW8vs","t":"Coming up for Air"},{"id":"222FcNSefEQFkhSHAr1vI0","t":"Sendai-1"},{"id":"5Cu7aGgSMvbRF3JnhfYvVz","t":"Soup Bots"},{"id":"0nNFD6VHH0ZJKYuRc3tyak","t":"Positive Contact - Bonus Track - Charlie Clouser Remix"},{"id":"3pAbTHXwA7ndJxr9UkY2GA","t":"SC-6238"}],"ext":[],"cur":false},{"n":7,"fbid":"7978444395528776","date":"2024-07-01","title":"(no caption) ChatGPT 4o + DALL·E, prompt about oil-painting a wristwatch","cap":"Generated 2024-07-01","desc":"Framed oil-style painting of vintage wristwatch, brown leather strap, white dial gold hands, hanging on gray wall.","motifs":["watch","time","painting","frame"],"fams":["time"],"palette":["brown","gray","gold","white"],"style":"AI imitating oil painting","era":"Machine Dreams","rx":{"like":7,"wow":1},"shares":4,"nc":20,"wiki":["Inception_(soundtrack)","Mary_Shelley","Sundial"],"other":["Back to the Future DeLorean image","tiktok.com","youtube R.E.M. Man On The Moon"],"tracks":[{"id":"5jhECmZCEKXiqmJnrkH3Ox","t":"Chrome Shuriken Dragonfire"},{"id":"7sNhXWrg9eW3qRqeuePaIC","t":"Orange Crush - Remastered 2013"},{"id":"6sSGufRxc4p5NEVy4pCPwG","t":"What Still Remains"},{"id":"39qYD4J4BKvZMQgxfXl5bv","t":"Eye In The Sky"},{"id":"5DW3W6PJL6OVQ3FfRKNjL4","t":"Set out to Discover"}],"ext":[],"cur":false},{"n":8,"fbid":"7360788833961005","date":"2024-02-11","title":"(no caption) ChatGPT 4 + DALL·E, 'lightning striking Jorge Luis Borges Library of Babel'","cap":"Generated 2024-02-11","desc":"Immense cylindrical library, endless bookshelves, spiral walkways; lightning bolt through hexagonal honeycomb skylight; warm amber light.","motifs":["library","books","lightning","hexagons","Borges","infinity"],"fams":["books"],"palette":["amber","gold","brown","white"],"style":"AI digital art","era":"Machine Dreams","rx":{"like":7},"shares":3,"nc":18,"wiki":["Annihilationism"],"other":["natalieschorr.com"],"tracks":[{"id":"34VKneosqJYPELJ8WnkDZp","t":"The Library of Babel"},{"id":"4CnVCvv9e5DHrOWXvNbJV1","t":"Respeita (feat. Dkvpz)"},{"id":"2UpDTOFpdK1OPIUYNCjx6n","t":"On Emptyness"},{"id":"4UWLjAwE7fQpiBAjc8ccdL","t":"Library People"},{"id":"2MlAc77cDs6N6nZ2ZryYoF","t":"Ear Against the Wall/Coro di Tempo"}],"ext":[],"cur":false},{"n":9,"fbid":"6649740111732551","date":"2023-08-02","title":"A futuristic vision (William Heath as Paul Pry, 1829)","cap":"wikimedia commons link","desc":"1829 hand-colored satirical engraving: imagined future transport — hot-air balloons, giant bat creature, 'GRAND VACUUM TUBE COMPANY Direct to Bengal' pneumatic tube, suspension bridge, steam vehicles, clock tower; motto 'Lord how this world improves as we grow older.'","motifs":["balloons","flight","tubes","bridge","clock tower","future-transport","satire"],"fams":["structures","time","transport"],"palette":["sepia","brown","gray","red/yellow/green accents"],"style":"19th-century hand-colored print","era":"Machine Dreams","rx":{"like":5},"shares":1,"nc":11,"wiki":["Pneumatic_tube"],"other":[],"tracks":[{"id":"0tqfL9BbY7TTI68kmJrOBb","t":"The Meaning of Love"},{"id":"0sQNqu37YQQSI3K0ueswyA","t":"A Walk"},{"id":"7vhSk7bLrzC1cpgRwa5uVt","t":"Juparo"},{"id":"1i8oOEZKBzaxnEmcZYAYCQ","t":"Travel Alone"},{"id":"7m3Tbsn12hbBnsFHR6O4U7","t":"Futures"},{"id":"3Wfohan4M8XGv6zEUctHEd","t":"Polynomial-C"}],"ext":[],"cur":false},{"n":10,"fbid":"6546451678728062","date":"2023-07-02","title":"Communication, by MoneerPix","cap":"deviantart links","desc":"Pixel-art: lone silhouetted figure before giant satellite dishes/radio telescopes at dusk; glowing cyan cross sparkles; city skyline.","motifs":["satellite dishes","figure","signals","city","dusk"],"fams":["structures"],"palette":["teal","dark blue","black","cyan"],"style":"pixel art","era":"Machine Dreams","rx":{"like":6},"shares":2,"nc":14,"wiki":["Jungian_archetypes"],"other":["youtube Helmet Unsung","spotify album 4YdNm9RDCbgeyDdgS6ecnN"],"tracks":[{"id":"1orF32frCJbzyQWUyCZMnX","t":"One Way"},{"id":"6XdVOk0D4XRGXBLAWm2dMq","t":"Mythologica - Instrumental Version"},{"id":"0k7UbZFOcNSebBda0H52rT","t":"Stars"},{"id":"5dzBNKoGAb8XXSzs0573w4","t":"Domes"},{"id":"0ESxfIaiHUJeQeL3O3WlL2","t":"Infinite Reflection - Monta at Odds Remix"},{"id":"4Lj9KL6nIAHi2GlVjPCeia","t":"Nameless"},{"id":"15rjPlsnvKrLFGsK9oElH2","t":"No More Mirrors"},{"id":"48iWMTIHg7BYIhVgx5uiYk","t":null},{"id":"1KGSPAeX3UIhhjIhB7AKnF","t":"Says"},{"id":"04Tca470gcQmCVbo0PKDif","t":"Memory Box"}],"ext":["x2"],"cur":false},{"n":11,"fbid":"6448149311891633","date":"2023-06-04","title":"The Arecibo message (1974 interstellar radio message)","cap":"en.wikipedia.org/wiki/Arecibo_message","desc":"Colorized Arecibo message: vertical black pixel-block rectangle on light gray; white numerals, purple/green/blue/red/yellow motifs, red human figure, telescope-dish shape.","motifs":["Arecibo","interstellar message","pixels","human figure","telescope","space"],"fams":["grids","space"],"palette":["black","gray","purple/green/blue/red/yellow"],"style":"colorized pixel art","era":"Machine Dreams","rx":{"like":3},"shares":3,"nc":13,"wiki":["Zhong_Kui","Parry_(fencing)","Alexander_Graham_Bell","Abell_1689","E.T._the_Extra-Terrestrial_(video_game)"],"other":["Howard the Duck film caption","Vuchetich Swords into Plowshares image","Hubble Abell 1689 image"],"tracks":[{"id":"7vLqQ1bHNKQVj0woQzictX","t":"The Blackhole"},{"id":"6mmMFDvSM4JNi1K1UkCCb8","t":"Red Eye"},{"id":"21f0tX3PpQmpV7p7fSdiXb","t":"In Fantasia"},{"id":"5I1RLZDjJhUzYH5GrzSoKa","t":"Golden Clouds (feat. Lee \"Scratch\" Perry)"}],"ext":[],"cur":false},{"n":12,"fbid":"6385212434851988","date":"2023-05-17","title":"Gyroscopic Energy Plant, by mario837","cap":"deviantart link","desc":"Fractal/steampunk tower of stacked metallic rings and gears, glowing red circular element at top; Escher-like interlocking cubic architecture.","motifs":["gears","rings","tower","gyroscope","Escher","steampunk","fractal"],"fams":["circles","minds","structures","time"],"palette":["copper","brown","silver","glowing red"],"style":"digital fractal art","era":"Machine Dreams","rx":{"like":6},"shares":null,"nc":15,"wiki":["Choose_Your_Own_Adventure"],"other":["youtube Interstellar Tesseract","youtube Cosmos Sagan 4th Dimension","Dali does Escher image","Labyrinth poster image","youtube Ready Player One trailer","vibecodershub.com"],"tracks":[],"ext":[],"cur":false},{"n":13,"fbid":"6383604741679424","date":"2023-05-16","title":"Labyrinth Within A Labyrinth, by Joseph Uccello","cap":"deviantart link","desc":"Black-and-white pen/ink circular labyrinth of concentric octagonal maze rings, whorl/fingerprint on black.","motifs":["labyrinth","maze","concentric rings","fingerprint"],"fams":["circles","history","minds"],"palette":["black","white","gray"],"style":"hand-drawn ink","era":"Machine Dreams","rx":{"like":6,"love":1},"shares":6,"nc":22,"wiki":["Fourth_Industrial_Revolution","Collective_unconscious","Beatrice_Portinari"],"other":["daysofwonder Ticket to Ride","youtube Atoms For Peace Default","youtube Eartha Kitt","books.google Dante cryptography","Botticelli Divine Comedy image"],"tracks":[{"id":"2Joozdms9UpsRjAUdHP8Fo","t":"Last Train to Lhasa"},{"id":"1KDtDxCUEv2YwTpcBEsI9Q","t":"Journey"},{"id":"39CGrUZUozjtjgAASzzB56","t":"The Sounds of Silence"}],"ext":[],"cur":false},{"n":14,"fbid":"6334077436632155","date":"2023-05-02","title":"Earth magnetic fields, by zmogene","cap":"deviantart link","desc":"Minimalist abstract: tall vertical panel, flowing translucent blue-green curved layers like magnetic field lines, yellow semicircle sun, small cyan dot.","motifs":["magnetic fields","flow lines","sun","minimalism"],"fams":["space"],"palette":["teal","blue-green","yellow","white"],"style":"abstract digital","era":"Machine Dreams","rx":{"like":2},"shares":1,"nc":13,"wiki":["Holi","Kusazōshi","Narcissus_(mythology)","The_Picture_of_Dorian_Gray","They_Live"],"other":["Caravaggio Narcissus text+image","Star Wars Mirror Cave text+image","youtube War of the Worlds tripod sound"],"tracks":[{"id":"0JDlAK7Bzw5ApgVxoM32iA","t":"Epic"},{"id":"63JGC2Pl2JHpzhQpWuO7HP","t":"No More"},{"id":"2d5we4CVnKmeHGCyuazvkb","t":"Streets Corners - Instrumental"}],"ext":[],"cur":false},{"n":15,"fbid":"5783373721702532","date":"2022-11-05","title":"wheels within wheels.., by skulkey (2013)","cap":"deviantart link","desc":"Op-art concentric rotating segmented rings, tunnel/vortex into central vanishing point; copper, bronze, silver, black.","motifs":["wheels","concentric rings","vortex","tunnel","op-art"],"fams":["circles"],"palette":["copper","bronze","black","silver"],"style":"abstract digital op-art","era":"Machine Dreams","rx":{"like":5},"shares":3,"nc":14,"wiki":["Meta","John_Archibald_Wheeler"],"other":["tfwiki Archibald Witwicky","youtube LOST Ben turns the Wheel","youtube Time Machine library","youtube Justin Timberlake Mirrors"],"tracks":[{"id":"4dIy2WSiF8zzSBYJ8Vr8Qm","t":"Wheel Within A Wheel"},{"id":"6JOIAqGCI26TRHMi175qgi","t":"Kaleidoscope (Wheel Within A Wheel)"},{"id":"5mV4irSlELwQXzrTOufbKf","t":"Brick and Mortar"}],"ext":[],"cur":false},{"n":16,"fbid":"5425788410794400","date":"2022-07-02","title":"Energy Spike, by ineedfire","cap":"deviantart link","desc":"Fractal: glowing cyan/teal elliptical energy rings orbiting crystalline spiky center; dark green/black tunnel fractal background.","motifs":["energy rings","fractal","tunnel","crystal"],"fams":["circles","minds"],"palette":["cyan","teal","dark green","black"],"style":"digital fractal art","era":"Machine Dreams","rx":{"like":10},"shares":3,"nc":20,"wiki":[],"other":["youtube Three Reasons: Orpheus"],"tracks":[{"id":"0nAoh8FlMSaRVB9riTlKeZ","t":"Red, Blue and Green - Dub Copy"},{"id":"4z7eCvmfzkPIAgRkjgBZ8F","t":"Jake enters his avatar world"},{"id":"4HD2Pz9Pk7MnNDFTDD5PYk","t":"Devil's Chariot"},{"id":"5jrNcGBGW1Dxuuk71v4iY6","t":"Fulfill / The Dream"}],"ext":["x1"],"cur":false},{"n":17,"fbid":"4970331756340070","date":"2022-01-25","title":"Devils Tower ('Bear Lodge, looking eastward'), 1880 engraving","cap":"Report on geology of Black Hills frontispiece","desc":"Sepia 1880 engraving: flat-topped columnar Devils Tower above prairie and pine forest.","motifs":["Devils Tower","rock formation","prairie","engraving"],"fams":["history","structures"],"palette":["sepia","brown","cream"],"style":"19th-century engraving","era":"Machine Dreams","rx":{"like":5,"love":1},"shares":4,"nc":19,"wiki":["Cloud_Atlas_(novel)"],"other":["youtube Cloud Atlas trailer","LaMDA quote 'falling forward into an unknown future'"],"tracks":[{"id":"4orZ8nXNp9I3F3wB0mlSNH","t":"#15"},{"id":"5Cx83giTGPVs1UDDSSesj7","t":"Noizy Birdz"},{"id":"3rTnGUeDrnZV22DvRuUuXr","t":"Wait"},{"id":"7o9uu2GDtVDr9nsR7ZRN73","t":"Time After Time"}],"ext":["x3"],"cur":false},{"n":18,"fbid":"3403931509646777","date":"2020-08-22","title":"Artists Unknown Tingari Dreaming canvas (1989), Aboriginal art","cap":"aboriginalartdirectory link","desc":"Aboriginal dot painting: concentric circles connected by dotted lines on red-ochre/brown; white/cream dot work.","motifs":["concentric circles","dot painting","Aboriginal art","songlines"],"fams":["circles"],"palette":["red-ochre","brown","cream"],"style":"Aboriginal dot painting","era":"Quiet Years","rx":{"like":5},"shares":7,"nc":15,"wiki":["Stephanie_Dalley","Tommy_Westphall","Chunking_(psychology)","The_Aleph_(short_story)"],"other":["Epic of Adapa tablet text","youtube Borges Library of Babel","youtube Four Tones"],"tracks":[{"id":"0ESxfIaiHUJeQeL3O3WlL2","t":"Infinite Reflection - Monta at Odds Remix"},{"id":"4Lj9KL6nIAHi2GlVjPCeia","t":"Nameless"},{"id":"15rjPlsnvKrLFGsK9oElH2","t":"No More Mirrors"}],"ext":["x1"],"cur":false},{"n":19,"fbid":"3403918989648029","date":"2020-08-21","title":"Gurley Light Mountain Solar Transit with Solar Attachment","cap":"compleatsurveyor.com link","desc":"Vintage engraved technical illustration: brass surveyor's solar transit telescope on tripod amid celestial coordinate circles (POLAR DIST., DECLINATION, LATITUDE, AZIMUTH, EQUATOR, HORIZON).","motifs":["telescope","technical drawing","celestial circles","engraving","instruments"],"fams":["circles","history","music"],"palette":["aged cream","black ink"],"style":"19th-century technical engraving","era":"Quiet Years","rx":{"like":6},"shares":2,"nc":12,"wiki":["The_Silmarillion","I–V–vi–IV_progression","Sequential_pattern_mining"],"other":[],"tracks":[{"id":"5Jk0vfT81ltt2rYyrWDzZ5","t":"Xtalk - Kodak to Graph Remix"},{"id":"3pa9ZRg9V6fSxP1bEfw5GF","t":"Folds"},{"id":"4peVRcmAcueJlmM0dFd8OX","t":"Arterial"}],"ext":[],"cur":false},{"n":20,"fbid":"2918966118143321","date":"2020-02-10","title":"'Per aspera ad astra', from Finland in the Nineteenth Century, 1894","cap":"(no caption)","desc":"1894 engraving: muscular nude male figure climbing toward stars and crescent moon; large serif text 'PER ASPERA' / 'AD ASTRA' in night sky.","motifs":["climbing figure","stars","moon","text-in-image","ascent","ad astra"],"fams":["space","text"],"palette":["cream","black","gray"],"style":"19th-century book illustration","era":"Quiet Years","rx":{"like":10},"shares":6,"nc":15,"wiki":["Mars_(2016_TV_series)","List_of_Apollo_missions"],"other":["youtube Prometheus trailer","Oliver Sacks Magnani text","spaceflightnow Astra anomaly"],"tracks":[{"id":"2TGqlWRA87pIBfdeEMmEoo","t":"Time After Time"},{"id":"01Zc2d1GLQ3SligNHtWeZr","t":"Mission"}],"ext":[],"cur":false},{"n":21,"fbid":"2536051763101427","date":"2019-08-13","title":"Ship and hand stencil rock art, East Alligator River, Arnhem Land (Paul Tacon)","cap":"caption truncated","desc":"Photo of Aboriginal rock art: white-painted sailing ship with sails + hand stencil on dark reddish-brown rock wall.","motifs":["ship","hand stencil","rock art","Aboriginal art"],"fams":["transport"],"palette":["reddish-brown","dark rock","white"],"style":"photograph of rock art","era":"Quiet Years","rx":{"like":11,"love":3,"wow":2},"shares":5,"nc":18,"wiki":["Cornelius_Johnson_(artist)","Kubernetes","Ship_of_Theseus"],"other":["TED Huang Yi robot dance","youtube AniMusic Pipe Dream"],"tracks":[{"id":"0K6CPn39hmHphNqTFlcZBe","t":"The Beginning"},{"id":"4ETrYR73v4sKb7hHez5Dbo","t":"Dance of the Droids"},{"id":"0gOlANa2VJ7shYJsYg1Wvk","t":"Brain in a Fish Tank"},{"id":"5dYv5q1JUVDosDMYg3VUoz","t":"Every Moment, I Am"}],"ext":["x4"],"cur":false},{"n":22,"fbid":"1840875569285720","date":"2018-05-03","title":"'Oiwa Island 2' Installation, Shodo Island Setouchi Triennale 2016, Oscar Oiwa","cap":"(no caption)","desc":"B&W photo of immersive 360° ink drawing covering curved walls/floor of circular room; swirling organic wave/landscape patterns.","motifs":["immersive room","waves","ink drawing","360-degree","island"],"fams":["water"],"palette":["black","white","gray"],"style":"photo of installation","era":"Quiet Years","rx":{"like":14,"wow":1},"shares":7,"nc":17,"wiki":["Pole_of_inaccessibility","2018_Hawaii_earthquake"],"other":["youtube David Cerny","youtube Beirut Take Away Show","kafka.apache.org","facebook notes 'Reference Glasses'"],"tracks":[{"id":"0fFZBOw5zmkfvmn822Fdun","t":"Jules Verne - Around the World in 80 Days"},{"id":"2CTArap2yW5sSWMJnHCFeJ","t":"Dissolving Clouds"},{"id":"1is92SqmUzxSaMxquOfOBC","t":"Imaginary Landscape No. 4: March No. 2 (1951)"}],"ext":[],"cur":false},{"n":23,"fbid":"1480600951979852","date":"2017-05-06","title":"Dreamcatcher, Anastasiya Malakhova","cap":"catandbearstudios link","desc":"Fractal/flame art: swirling black thread tendrils forming circular medallions with starburst centers on cream; red accents.","motifs":["fractal","medallion","circles","dreamcatcher","starburst"],"fams":["circles","minds","space"],"palette":["cream","black","red accents"],"style":"abstract digital fractal","era":"Quiet Years","rx":{"like":5},"shares":6,"nc":13,"wiki":["Anchoring_effect","Ansible","Telstar"],"other":["Einstein relativity quote","TED Amit Sood art","Banksy Dover image","youtube Telstar broadcast"],"tracks":[{"id":"6QwSYOfvVwEFyJIWvbOpMT","t":"Alpine Morning"},{"id":"31yUc6doXPpzIw1svv1dBg","t":"The Garden"}],"ext":[],"cur":false},{"n":24,"fbid":"1082622768444341","date":"2016-01-31","title":"Robert & Shana ParkeHarrison, 'First of May' 2015, From the Precipice series","cap":"(no caption)","desc":"Sepia surreal staged photo: small figure in dark clothing on open book in barren misty field, long pole/antenna, two giant megaphone/horn structures.","motifs":["figure","book","megaphones","antenna","barren field","surreal"],"fams":["books"],"palette":["sepia","beige","gray","brown"],"style":"surreal staged photography","era":"Quiet Years","rx":{"like":12},"shares":11,"nc":22,"wiki":["Objectivism_(Ayn_Rand)"],"other":["Marvin Minsky homepage","TED Marcin Jakubowski","arxiv Cognitive IoT","youtube The Martian trailer","vimeo Steve Jobs rocks"],"tracks":[{"id":"1KGSPAeX3UIhhjIhB7AKnF","t":"Says"},{"id":"04Tca470gcQmCVbo0PKDif","t":"Memory Box"}],"ext":[],"cur":false},{"n":25,"fbid":"983328185040467","date":"2015-07-08","title":"Swan book sculpture, Jodi Harvey-Brown","cap":"(no caption)","desc":"Photo of book sculpture: open hardcover book with pages cut/folded into swan with outstretched wings; warm beige.","motifs":["book","swan","paper art","sculpture"],"fams":["books"],"palette":["cream","beige"],"style":"photo of book art","era":"Quiet Years","rx":{"like":3},"shares":6,"nc":19,"wiki":["Pierre_Lévy"],"other":["TED Brian Dettmer book art","blog.google LaMDA","youtube A.I. Blue Fairy","youtube Her book monologue","Tennyson Ulysses quote","jneurosci tone predictions"],"tracks":[{"id":"47D774OTQbbGPU6fTMTgya","t":"Blank Pages"}],"ext":["x4"],"cur":false},{"n":26,"fbid":"926294774077142","date":"2015-03-12","title":"Kilroy was here","cap":"wikipedia Kilroy was here","desc":"Hand-drawn white-on-black doodle of 'Kilroy was here' meme: cartoon figure with long nose, two hands peeking over a line; handwritten text.","motifs":["Kilroy","meme","doodle","peeking figure","text-in-image"],"fams":["text"],"palette":["black","white"],"style":"hand-drawn doodle","era":"The Gallery","rx":{"like":2},"shares":2,"nc":23,"wiki":["Memetics","Cut-up_technique","Ventriloquism","Mirroring","Collective_consciousness"],"other":["nautil.us logic article","smithsonianmag what defines a meme","albertoforchielli patenting the singularity","humanevents falling forward LaMDA","grammarly point of view","youtube Blade Runner Tears in Rain","youtube Blade Runner 2049 trailer"],"tracks":[{"id":"3u5oxluj90MOyw2SSsLQHJ","t":"Memex"}],"ext":[],"cur":false},{"n":27,"fbid":"901085656598054","date":"2015-01-24","title":"Super-Kamiokande","cap":"wikipedia Super-Kamiokande; Kamioka Observatory ICRR Univ of Tokyo","desc":"Interior of Super-Kamiokande neutrino detector: vast cylindrical tank lined with thousands of golden photomultiplier tubes; tiny boat with figures for scale.","motifs":["neutrino detector","golden spheres","cylinder","scale figures","physics"],"fams":["circles"],"palette":["gold","black"],"style":"photograph","era":"The Gallery","rx":{"like":2},"shares":7,"nc":12,"wiki":["Hyperloop","Songline","The_Fourth_Wall","Reverberation_room"],"other":["youtube Earth To Echo trailer"],"tracks":[{"id":"5fpizYGbi5IQoEraj6FP0R","t":"Intergalactic - Remastered 2009"}],"ext":[],"cur":false},{"n":28,"fbid":"879405925432694","date":"2014-12-19","title":"The Sonora Aero Club, Charles Dellschau","cap":"wikipedia Charles Dellschau","desc":"Dellschau outsider-art airship: striped blue/white/red hull, large spoked wheels, central clock/compass dial, small figures aboard; handwritten German text; aged paper.","motifs":["airship","flying machine","wheels","clock dial","outsider art","flight"],"fams":["circles","time","transport"],"palette":["aged cream","blue","red","brown"],"style":"outsider/folk technical drawing","era":"The Gallery","rx":{"like":8},"shares":9,"nc":16,"wiki":[],"other":["pinterest Dellschau","Ferdinand Cheval Palais Ideal","amazon S. (Abrams)","Voynich manuscript image","youtube Cloud Atlas trailer"],"tracks":[{"id":"0XIR6NgMKekKW4nsGLTRIE","t":"Safe in the Steep Cliffs"},{"id":"7bLpjYeayv7LWTDI5EJgWU","t":"Square Mile"},{"id":"1O2j6xoEmETsbTk9r8yyQO","t":"Order from Chaos"}],"ext":[],"cur":false},{"n":29,"fbid":"848872208486066","date":"2014-10-23","title":"php 1, Senecal","cap":"deviantart senecal php-1","desc":"Glitchy textured abstract: vertical streaks, fragmented patterns in pale blue/gray/beige/cream; corroded circuit board / decaying wall.","motifs":["glitch","texture","circuits","decay"],"fams":["grids"],"palette":["pale blue","beige","gray","cream"],"style":"abstract digital","era":"The Gallery","rx":{"like":3},"shares":1,"nc":9,"wiki":["Umberto_Eco","The_Echo_Nest"],"other":["youtube John Varney rhythm","books.google Art of...","worldscientific Shroud of Turing"],"tracks":[{"id":"1kem5n2Gwv8xvOSD1dlggK","t":"A11ocate"},{"id":"0q3TiK6ekEhjEcM3xaTqjj","t":"Textures"}],"ext":[],"cur":false},{"n":30,"fbid":"845816642124956","date":"2014-10-17","title":"Synaptogenesis, Greg A. Dunn","cap":"gregadunn.com; neuropore.com","desc":"Painting of branching neuron-like structures in black with red/blue/green dots on beige/gold textured background; red seal stamp.","motifs":["neurons","branching","brain","painting"],"fams":["minds"],"palette":["beige","gold","black","red","blue","green"],"style":"painting","era":"The Gallery","rx":{"like":6},"shares":1,"nc":6,"wiki":["Jürgen_Schmidhuber"],"other":["youtube pHeas0bn1CI (Bourbaki Topology image)","laurajacobson.com"],"tracks":[{"id":"7bjf8tT9XFOKwAVbuZcJ0t","t":"Topology"},{"id":"6OmlqOkDYZhzvyMcmzSQGu","t":"Life is Beautiful"}],"ext":[],"cur":false},{"n":31,"fbid":"822839814422639","date":"2014-09-05","title":"Laniakea","cap":"(no caption)","desc":"Laniakea supercluster still: golden streaming galaxy flows converging on dark blue/black; small red dot; 'nature video' text.","motifs":["supercluster","galaxies","flows","cosmos","space"],"fams":["space"],"palette":["gold","dark blue","black"],"style":"scientific visualization","era":"The Gallery","rx":{"like":11},"shares":6,"nc":10,"wiki":["Allen_Tough"],"other":["youtube Laniakea home supercluster","Butterfly Nebula deviantart image","ieti.org"],"tracks":[{"id":"08nRx9ZVPqFmJqrjaMH139","t":"Fragments of the Past"},{"id":"1rHIKlOhiycXH4HwOcoRM0","t":"The Glasshouse With Butterfly"}],"ext":[],"cur":false},{"n":32,"fbid":"816517441721543","date":"2014-08-23","title":"Sea Turtles, by deskridge","cap":"deviantart deskridge","desc":"3D underwater render: sea turtles among coral reefs; large green turtle centered; sun rays through water; bubbles.","motifs":["turtles","underwater","coral","ocean"],"fams":["water"],"palette":["teal","blue","green","purple","pink"],"style":"3D digital render","era":"The Gallery","rx":{"like":6},"shares":null,"nc":5,"wiki":["Turtle_(robot)","Interchangeable_parts","Turtles_all_the_way_down"],"other":["livescience blue whale VR"],"tracks":[{"id":"3REOhth2LM0KKWMscX9HZb","t":"Turtle"}],"ext":[],"cur":false},{"n":33,"fbid":"815171868522767","date":"2014-08-20","title":"Visiting the museum of applied robotics, by MattiasA","cap":"deviantart mattiasa","desc":"Pen-and-ink sketchbook: 'museum of applied robotics' — shelves of quirky robots; doorway with woman, child, tall robot; signs BELL FAT/KOBO/PLASM; beige washes.","motifs":["robots","museum","doorway","sketchbook","collections"],"fams":["books","robots"],"palette":["sepia","beige","tan","cream"],"style":"sketchbook ink illustration","era":"The Gallery","rx":{"like":18},"shares":2,"nc":16,"wiki":["René_Descartes","Baxter_(robot)","Emily_Howell","Automated_Insights","The_Bicentennial_Man"],"other":["amazon How to Create a Mind","wired Viv AI","youtube Transformers Optimus clip","youtube generative physical AI"],"tracks":[{"id":"1iNeZGJsoC0D7ZyJTdIbDS","t":"Technologic"}],"ext":[],"cur":false},{"n":34,"fbid":"813152505391370","date":"2014-08-16","title":"Macro Galaxy, by zy0rg","cap":"deviantart zy0rg","desc":"Bokeh galaxy render: glowing spiral of green/gold/cyan/blue dots forming galaxy disc on black; signature ZY0RG.","motifs":["galaxy","bokeh","spiral","space"],"fams":["circles","space"],"palette":["green","gold","cyan","blue","black"],"style":"abstract digital 3D render","era":"The Gallery","rx":{"like":1},"shares":null,"nc":7,"wiki":["Terms_of_service","Next"],"other":[],"tracks":[{"id":"3r3fWKSW1Vh71iXtDNpNbc","t":"A Watchful Guardian"},{"id":"0KIq9DBdXFmAiDZXuVA3HN","t":"The Hall Monitor"},{"id":"2lyPfkS3PajExmFn0RwIA2","t":"Catacomb"}],"ext":[],"cur":false},{"n":35,"fbid":"804945156212105","date":"2014-07-31","title":"Patek Philippe watch movements","cap":"(no caption)","desc":"Macro photo of two watch movements: intricate gears, cogs, jewels; gold gears one side, silver movement with red jewels, 'PATEK PHILIPPE GENEVE' engraving.","motifs":["watch","gears","mechanism","macro","time"],"fams":["time"],"palette":["silver","gold","red","black"],"style":"macro photography","era":"The Gallery","rx":{"like":17},"shares":6,"nc":13,"wiki":["GoldenEye","Magnetic-core_memory","Ribs_(recordings)"],"other":["guidomocafico.com","forbes James Bond Rolex","youtube Raymond Weil"],"tracks":[{"id":"4GFMHnH0eySa6G8OIsCvas","t":"Eszence"},{"id":"0DAsxISzun85PbsqAfIzeC","t":"Intro"}],"ext":[],"cur":false},{"n":36,"fbid":"710347502338538","date":"2014-02-10","title":"#004 - Bender Vinyl record art, by Cb375","cap":"deviantart cb375","desc":"Vinyl LP cut into Bender (Futurama) head shape: black vinyl, angular face, antenna, mouth grille, eye visor; yellow Reader's Digest label.","motifs":["vinyl","Bender","robot","record","craft"],"fams":["music","robots"],"palette":["black","yellow","white"],"style":"vinyl record craft","era":"The Gallery","rx":{"like":10,"wow":1},"shares":null,"nc":11,"wiki":["Voyager_Golden_Record","Wow!_signal","Samuel_Morse","Turntablism","Wiki_Wiki"],"other":["tendril.studio","pinterest constructed languages","youtube Blind Willie Johnson 1927"],"tracks":[{"id":"7ClieMi9bwZQgRSq7LLzMl","t":"Time Capsule"}],"ext":[],"cur":false},{"n":37,"fbid":"706983886008233","date":"2014-02-03","title":"Etsy Headquarters","cap":"wikipedia Etsy","desc":"Etsy HQ room: wall of vinyl record sleeves, 'STAY HAND MADE' / 'ETSY' text; DJ table of records; speakers; ping-pong table, red paddle.","motifs":["vinyl","records","wall of sleeves","Etsy","text-in-image"],"fams":["music","structures","text"],"palette":["multicolor","dark","red"],"style":"interior photograph","era":"The Gallery","rx":{"like":3},"shares":null,"nc":3,"wiki":[],"other":[],"tracks":[{"id":"5hcer4MP5GeHqtSjDYx5AC","t":"Standing Outside a Broken Phone Booth with Money in My Hand"},{"id":"5OLjhk2db14wAFMmWjrxGw","t":"Frank Sinatra"},{"id":"48ZUwXrEOhaXLCxvmRYhZv","t":"Don't Sweat The Technique"}],"ext":[],"cur":false},{"n":38,"fbid":"706952016011420","date":"2014-02-03","title":"The Lascaux Caves","cap":"wikipedia Lascaux","desc":"Lascaux cave interior: prehistoric paintings of horses/animals on rock walls and ceiling.","motifs":["cave paintings","horses","prehistoric","rock"],"fams":["history"],"palette":["tan","brown","ochre","black"],"style":"photograph","era":"The Gallery","rx":{"like":2},"shares":null,"nc":5,"wiki":["Mercury","Cave_painting","Allegory_of_the_Cave","Splunk"],"other":["Lascaux virtual tour"],"tracks":[],"ext":[],"cur":false},{"n":39,"fbid":"685533781486577","date":"2013-12-24","title":"Patterned paint roller (pinterest)","cap":"pinterest pin","desc":"Hand holding patterned paint roller rolling white floral patterns onto gray wall; half patterned, half plain.","motifs":["paint roller","pattern","wall","floral","repetition"],"fams":["structures"],"palette":["gray","white","maroon"],"style":"photograph","era":"The Gallery","rx":{"like":19},"shares":4,"nc":9,"wiki":["Cylinder_seal"],"other":["youtube WALL-E trailer","Carl Sagan Cosmos book quote"],"tracks":[{"id":"344RMXHjSCMHvHzKkdLpWe","t":"Wonderwall"}],"ext":[],"cur":false},{"n":40,"fbid":"684779758228646","date":"2013-12-22","title":"Gyroscope, photo by Paul Hardy","cap":"paul-hardy.pixels.com","desc":"Gyroscope: silver/blue metal spinning top balanced on string; warm golden background.","motifs":["gyroscope","spinning","balance","physics"],"fams":["circles"],"palette":["silver","blue","gold"],"style":"photograph","era":"The Gallery","rx":{"like":9},"shares":5,"nc":15,"wiki":["M._C._Escher","Tessellation","Menger_sponge","Borromean_rings","Sierpiński_triangle"],"other":["uwaterloo quantum computing","quantamagazine amplituhedron","sciencedaily","quantum knots image","books.google Quantum Shorts"],"tracks":[{"id":"3GmQZkNpbiWOTXXV36eLyX","t":"Master of Gyroscopes"}],"ext":[],"cur":false},{"n":41,"fbid":"681529458553676","date":"2013-12-15","title":"(no caption) photomosaic face","cap":"(no caption)","desc":"Photomosaic: small square tiles in blues/teals/browns/golds forming larger face/portrait pattern.","motifs":["mosaic","tiles","face","portrait","AI/neural nets"],"fams":["grids","personal"],"palette":["blue","teal","brown","gold"],"style":"digital photomosaic","era":"The Gallery","rx":{"like":7},"shares":9,"nc":23,"wiki":["Big_data","History_of_artificial_intelligence","Web_portal","Information_ecology","Backpropagation","Recurrent_neural_network"],"other":["youtube I Robot ghosts in the machine","memory-alpha Noonien Soong"],"tracks":[{"id":"6NxeeF1y4fAdhM50qCqsIk","t":"The whispers"}],"ext":[],"cur":false},{"n":42,"fbid":"681494311890524","date":"2013-12-07","title":"Corning 'A Day Made of Glass' still","cap":"(no caption)","desc":"Corning Glass Age still: man and woman at futuristic transparent glass bus shelter with digital displays; colorful stained-glass-like building; CORNING text.","motifs":["glass","bus shelter","future city","transparent tech","text-in-image"],"fams":["structures","text"],"palette":["gray","silver","colorful","blue sky"],"style":"video still/advertisement","era":"The Gallery","rx":{"like":3},"shares":null,"nc":13,"wiki":["Glass"],"other":["youtube Corning Glass Age CES"],"tracks":[],"ext":[],"cur":false},{"n":43,"fbid":"677445728962049","date":"2013-12-07","title":"(no caption) floating-objects collage","cap":"(no caption)","desc":"Digital collage: man on street amid burst of floating objects — planets, toys, gadgets, rocket, rubber duck, speakers; building with palm trees.","motifs":["collage","floating objects","planets","rocket","duck","street"],"fams":["grids","space"],"palette":["warm tones","browns","colorful"],"style":"digital photo collage","era":"The Gallery","rx":{"like":4},"shares":null,"nc":9,"wiki":["Filter_bubble","AOL","Prodigy_(online_service)","ImagiNation_Network","Umwelt"],"other":["AOL/Prodigy/ImagiNation images"],"tracks":[{"id":"0RvMG0PBy3uMRz2nULfjsK","t":"Way Out"},{"id":"6Wz07vZfYX1JXlhAErUct8","t":"Afterglow"}],"ext":[],"cur":false},{"n":44,"fbid":"673583542681601","date":"2013-11-29","title":"(no caption) Christmas tree plaza render","cap":"(no caption)","desc":"3D render: snowy Christmas tree plaza at night; illuminated tree center of circular plaza; snow trees; blue fountains/lights; falling snow.","motifs":["Christmas tree","plaza","snow","night","circular"],"fams":["structures"],"palette":["dark blue","white","blue lights","warm yellow"],"style":"3D digital render","era":"The Gallery","rx":{"like":8},"shares":null,"nc":7,"wiki":[],"other":["deviantart tree artworks"],"tracks":[],"ext":[],"cur":false},{"n":45,"fbid":"672571916116097","date":"2013-11-27","title":"Civitas Veri (City of Truth), Bartolomeo Del Bene, 1609","cap":"archive.org Civitas Veri; long Latin description","desc":"17th-century copperplate engraving: circular walled City of Truth with radiating streets, temples; mountains around.","motifs":["walled city","circular city","radiating streets","labyrinth of vice","allegory"],"fams":["minds","structures"],"palette":["black","white"],"style":"antique copperplate engraving","era":"The Gallery","rx":{"like":2},"shares":null,"nc":6,"wiki":[],"other":["Cambridge History Renaissance Philosophy","St Augustine City of God image","lighthouses"],"tracks":[{"id":"0QfNG7Vwyywk7K1U9i5qrl","t":"Ancient Ground"}],"ext":[],"cur":false},{"n":46,"fbid":"671596626213626","date":"2013-11-25","title":"The Square Root of Me, by FractalEyes","cap":"deviantart fractaleyes","desc":"Abstract: colorful textured rectangles/squares in browns/grays/blues/greens in grid on black; 'Morningsong Art' signature.","motifs":["squares","grid","rectangles","fractal"],"fams":["grids","minds"],"palette":["brown","gray","blue","green","black"],"style":"abstract digital","era":"The Gallery","rx":{"like":3},"shares":3,"nc":13,"wiki":["Golden_ratio","Vitruvian_Man","Altered_Carbon","Genetic_code"],"other":["deviantart Fibonacci image","23andme","youtube Westworld S2 credits"],"tracks":[{"id":"3W2Wt0ck3TiMpSNISJHmx0","t":"Ocean Waves (One Hour Ocean Sounds for Meditation, Relaxing and Sleep)"}],"ext":[],"cur":false},{"n":47,"fbid":"667381929968429","date":"2013-11-18","title":"'Off The Grid', Davis Art Center Discovery Art program","cap":"davisenterprise.com","desc":"Large grid mosaic of small square tiles with nature photos (flowers, bee, leaves); forms larger bee-on-flower image.","motifs":["mosaic","grid","tiles","bee","nature","collaborative art"],"fams":["grids"],"palette":["green","white","yellow","brown"],"style":"collaborative mosaic art","era":"The Gallery","rx":{"like":5},"shares":5,"nc":22,"wiki":["Photographic_mosaic","Crossword","Jigsaw_puzzle","Word_play","Ambiguity","Meaning_(linguistics)","Perception","Universe","Theory_of_everything","Encapsulation"],"other":["Mona Lisa jigsaw mosaic image","youtube 2KCKCwZfAe8"],"tracks":[{"id":"0D4gIeyrMtxOAvCWsTHN9x","t":"Non, je ne regrette rien"}],"ext":[],"cur":false},{"n":48,"fbid":"657415057631783","date":"2013-11-01","title":"LOST 'Mysteries of The Island' jigsaw: The Hatch (TDC Games)","cap":"(no caption)","desc":"Completed LOST jigsaw puzzle: circular stained-glass window, Dharma Initiative logo center, '108 00' flip-clock, 'QUARANTINE' text.","motifs":["LOST","Dharma","circular window","puzzle","108","hatch","quarantine"],"fams":["scifi"],"palette":["warm brown","gold","red"],"style":"jigsaw puzzle photo","era":"The Gallery","rx":{"like":8},"shares":9,"nc":10,"wiki":["Fingerprint_(computing)","Black_swan_theory","Dharmachakra"],"other":["youtube Dharma orientation film","youtube Contact scene"],"tracks":[{"id":"4RrNQeIga4PvMvCAOLp3xr","t":"Make Your Own Kind Of Music - Single Version"}],"ext":[],"cur":false},{"n":49,"fbid":"655758057797483","date":"2013-10-17","title":"home SETI program, by AnalyzerCro","cap":"deviantart analyzercro","desc":"Satellite dish on rooftop against cloudy sky; overlaid text 'home SETI program'.","motifs":["satellite dish","SETI","text-in-image","signals"],"fams":["text"],"palette":["gray","white","blue-gray"],"style":"photograph","era":"The Gallery","rx":{"like":2},"shares":4,"nc":16,"wiki":["4D","The_Sims"],"other":["SETI Institute poster","seti.org","arxiv Project Sid AI civilization","huggingface.co"],"tracks":[{"id":"0setpnfVAYgU2bTLm39Ooh","t":"S.E.T.I."},{"id":"3vMf3YQcNarIBe1MSQmDmY","t":".beatcon11"}],"ext":[],"cur":false},{"n":50,"fbid":"647677025272253","date":"2013-10-15","title":"Audi D7 Concept","cap":"futureconceptcar.blogspot.com","desc":"Concept car render: sleek black Audi with glowing teal trim lines; black background, white light rays above.","motifs":["concept car","Audi","glowing trim","future vehicle"],"fams":["transport"],"palette":["black","teal","cyan","white"],"style":"concept car render","era":"The Gallery","rx":{"like":3},"shares":6,"nc":16,"wiki":["On-board_diagnostics"],"other":["youtube Falcon Heavy","youtube 1981 Heavy Metal intro","youtube BMW iX Flow","youtube 1937 differential steering","youtube Max Headroom"],"tracks":[{"id":"6shMq3iAjg2uvn36R4MpYG","t":"Theme"},{"id":"5WLhAmEGwePI2RD9ZECTw7","t":"Pack Up"},{"id":"3sojDl6saVvfa01QjnbKah","t":"It changes color"},{"id":"7oAgIjTwvNyeMmbeTsgQzj","t":"Synthetic City"},{"id":"6n1x3DYFDpRau83XsI32NU","t":"A Hopeful Transmission"},{"id":"0Wb6km76EsAfCOr7gRzJQp","t":"The Cube"},{"id":"0PuqHLBu5xJKeLbRhi6xZv","t":"Under The Hood"},{"id":"2oCBoD0E77JFoxoO3W3VAa","t":null},{"id":"3JEURCoSuOlURwCHQPbCbR","t":"Synthi Theme"},{"id":"0jvi57PgDPjmynMssvg4HL","t":"Start With Now"}],"ext":[],"cur":false},{"n":51,"fbid":"626863744020248","date":"2013-09-05","title":"WWIV v4.23 BBS main menu","cap":"wikipedia WWIV, WWIVnet","desc":"Screenshot of WWIV v4.23 BBS main menu: ANSI-style menu, black with blue borders; Message Center / Miscellaneous / E-Mail / System Features.","motifs":["BBS","ANSI","text interface","retro computing"],"fams":["text"],"palette":["black","blue","white/yellow text"],"style":"BBS screenshot","era":"Origins","rx":{"like":2},"shares":null,"nc":5,"wiki":[],"other":["Einstein WWIV sticks and stones quote"],"tracks":[{"id":"51vqgRcXTjkTqGl493oSVS","t":"Vintage Modem Signal Noise"},{"id":"1IT0ZVsz2tCXEKwiCrKKNq","t":"Pro Log"},{"id":"7At3rOASGrN3zSnfFZtY4Y","t":"Der Schauspieldirektor, K. 486"}],"ext":[],"cur":false},{"n":52,"fbid":"598631106843512","date":"2013-07-03","title":"The Gate Station (Ponte Vedra beach)","cap":"Source: Samsung Galaxy S3; S Ponte Vedra Blvd","desc":"Beach/ocean: waves breaking foreground, ocean to horizon, blue sky clouds.","motifs":["ocean","beach","waves","personal photo"],"fams":["personal","water"],"palette":["blue","white"],"style":"photograph","era":"Origins","rx":{"like":19},"shares":null,"nc":4,"wiki":[],"other":["bettgallery Troy Ruffels","huffpost frozen pictures","pinterest lighthouses"],"tracks":[{"id":"7qjKjIATx1DLPmZVXeYre8","t":"Coastal Brake"}],"ext":[],"cur":false},{"n":53,"fbid":"594408667265756","date":"2013-06-23","title":"The Gate Station (marsh estuary)","cap":"Source: Samsung Galaxy S3; S Ponte Vedra Blvd","desc":"Marshy estuary: calm water curving through green marsh grass, dense trees, cloudy sky.","motifs":["estuary","marsh","water","personal photo"],"fams":["personal","space","water"],"palette":["green","blue-gray","gray-blue"],"style":"photograph","era":"Origins","rx":{"like":17},"shares":1,"nc":7,"wiki":[],"other":["gutenberg Cornwall Coast","youtube Cosmos Standing Up in the Milky Way","Odyssey Ithaca quote"],"tracks":[],"ext":[],"cur":false},{"n":54,"fbid":"589122174461072","date":"2013-06-11","title":"Tree of life (Eisenberg 2008); caption: Waw-consecutive","cap":"wikipedia Waw-consecutive","desc":"Tree-of-life diagram (Leonard Eisenberg 2008): fan-shaped evolutionary tree Bacteria→Mammals; geological events; 'Millions of Years Ago' timescale.","motifs":["tree of life","evolution","diagram","branching","infographic"],"fams":["text"],"palette":["white","green","pink","blue","brown"],"style":"scientific infographic","era":"Origins","rx":{"like":5},"shares":5,"nc":17,"wiki":["Miller–Urey_experiment","Cut,_copy,_and_paste","Interface_(computing)","Conway's_law"],"other":["youtube Ted Nelson","wolframalpha timeline"],"tracks":[{"id":"4pf3TIMLbfKxp846ni5g1R","t":"Vav"}],"ext":[],"cur":false},{"n":55,"fbid":"586428164730473","date":"2013-06-05","title":"\"Jacob's Tapestry\" (LOST)","cap":"LOST infobox text","desc":"LOST still: Jacob at his tapestry loom; woven tapestry with Egyptian winged figure and Greek text; warm golden light.","motifs":["LOST","Jacob","loom","tapestry","weaving","Egyptian"],"fams":["books","scifi"],"palette":["warm brown","gold"],"style":"TV still","era":"Origins","rx":{"like":7},"shares":4,"nc":7,"wiki":[],"other":[],"tracks":[{"id":"7n5BsnvSFh1QZ4qbedUeDQ","t":"You Are Here - Four Tet Remix"},{"id":"0bej7TXpE2m4f3mPhRPpYH","t":"Tapestry"}],"ext":[],"cur":false},{"n":56,"fbid":"584874678219155","date":"2013-06-02","title":"GoldCaster by Jhoseph King","cap":"(no caption)","desc":"Gold hollow-body electric guitar (GoldCaster): f-holes, multiple pickups, gold hardware, ornate circular inlay; black background.","motifs":["guitar","gold","instrument","music"],"fams":["music"],"palette":["gold","black"],"style":"product photograph","era":"Origins","rx":{"like":8},"shares":null,"nc":7,"wiki":["Film_frame"],"other":[],"tracks":[],"ext":[],"cur":false},{"n":57,"fbid":"582011748505448","date":"2013-05-26","title":"ATLAS detector, Large Hadron Collider","cap":"wikipedia Large Hadron Collider","desc":"ATLAS detector at LHC: massive cylindrical detector, copper coils, blue steel, scaffolding, worker for scale.","motifs":["LHC","ATLAS","particle physics","cylinder","scale figures"],"fams":[],"palette":["copper","blue steel","gray"],"style":"photograph (CERN)","era":"Origins","rx":{"like":5},"shares":3,"nc":9,"wiki":[],"other":["symmetrymagazine LHC docs","CERN control centre images"],"tracks":[],"ext":[],"cur":false},{"n":58,"fbid":"573579356015354","date":"2013-05-05","title":"(no caption) American flag","cap":"(no caption)","desc":"Close-up American flag waving.","motifs":["flag"],"fams":[],"palette":["red","white","blue"],"style":"photograph","era":"Origins","rx":{"like":1},"shares":null,"nc":1,"wiki":[],"other":[],"tracks":[],"ext":[],"cur":false},{"n":59,"fbid":"567506416622648","date":"2013-04-22","title":"Moon Base, by Jon Hrubesch","cap":"jonhrubesch.com","desc":"Sci-fi moon base interior: 'Welcome to Tranquility Base'; cylindrical towers, trees/gardens, people, floating news screens, red neon 'DRINK IN THE FLAME'.","motifs":["moon base","sci-fi","towers","gardens","neon"],"fams":["scifi","space","structures"],"palette":["dark blue","warm lights","teal","green"],"style":"sci-fi concept art","era":"Origins","rx":{"like":4},"shares":null,"nc":3,"wiki":[],"other":["ritmanlibrary.com"],"tracks":[],"ext":[],"cur":false},{"n":60,"fbid":"557807524259204","date":"2013-03-30","title":"Abilene graphene-like mesh; caption: Pong","cap":"wikipedia Pong","desc":"Macro of graphene-like mesh: gray/black grid of dots connected by lines on black.","motifs":["mesh","grid","graphene","macro","network"],"fams":["grids"],"palette":["gray","black"],"style":"macro photograph","era":"Origins","rx":{"like":3},"shares":5,"nc":11,"wiki":["New_Material"],"other":["iopscience article image"],"tracks":[{"id":"476qI9kIQwGvubRERJBT2m","t":"Pong"},{"id":"6AsX8kRSURsQ5uDN9JOrQA","t":"Freestyle (feat. Angel Haze)"},{"id":"1fstAhJczhmmPpEYfnWG0s","t":"ORELA"}],"ext":[],"cur":false},{"n":61,"fbid":"550184915021465","date":"2013-03-15","title":"Transformers poster (Bumblebee); caption: Hypercube [ACTIVE COVER]","cap":"wikipedia Hypercube","desc":"Transformers movie poster: Bumblebee face close-up; 'PROTECT TRANSFORMERS COMING SOON'; sunset city skyline. CURRENT ACTIVE COVER.","motifs":["Transformers","Bumblebee","robot","poster","city","sunset","hypercube caption"],"fams":["robots","scifi","space","structures"],"palette":["yellow","gold","dark blue","orange"],"style":"movie poster","era":"Origins","rx":{"like":14},"shares":2,"nc":14,"wiki":["Transformer_(machine_learning_model)"],"other":["youtube Ryoji Ikeda Supercodex","facebook notes Reference Glasses","arxiv Attention Is All You Need"],"tracks":[{"id":"3P2VEfkOPU5pHLpNkzlvHU","t":"The Cube"},{"id":"19QphKKwxnbrXn4div9j23","t":"Q 11"},{"id":"5Mh5qYZjwl770WNGWGDVlP","t":"Tesseract"},{"id":"5FgrPYCCs3pIu5y9LKc9j3","t":"The Transformers (Theme)"}],"ext":[],"cur":true},{"n":62,"fbid":"540585645981392","date":"2013-02-24","title":"(no caption) aged-up Calvin and Hobbes","cap":"(no caption)","desc":"Aged-up Calvin and Hobbes: young man in red/black striped shirt beside sleeping tiger; 'Zzz'; WeKnowMemes watermark.","motifs":["Calvin and Hobbes","tiger","cartoon","nostalgia"],"fams":[],"palette":["cream","orange","black","red"],"style":"cartoon illustration","era":"Origins","rx":{"like":15},"shares":null,"nc":3,"wiki":["John_Calvin","Thomas_Hobbes"],"other":["calvinandhobbes fandom Transmogrifier"],"tracks":[],"ext":[],"cur":false},{"n":63,"fbid":"539743409398949","date":"2013-02-22","title":"Charlotte's Web (Garth Williams)","cap":"Charlotte's Web by Garth Williams","desc":"Ink illustration: pig Wilbur under spider web with 'PIG' woven in; small spider Charlotte.","motifs":["spider web","pig","book illustration","text-in-image"],"fams":["books","text"],"palette":["black ink","cream"],"style":"book illustration","era":"Origins","rx":{"like":15},"shares":null,"nc":2,"wiki":[],"other":[],"tracks":[{"id":"2zA45sF1wzGLJss2AI2Axu","t":"Too Marvelous For Words"},{"id":"7gN2cSuwzt33AxnznYoSiZ","t":"Spider Web"}],"ext":[],"cur":false},{"n":64,"fbid":"525879967451960","date":"2013-01-29","title":"(no caption) mural trompe-l'oeil","cap":"(no caption)","desc":"Photo of mural in progress: elderly man on ladder painting large mural of man on ladder by palm trunk; woman steadies ladder; trompe-l'oeil.","motifs":["mural","ladder","trompe-l'oeil","street art"],"fams":["structures"],"palette":["pale blue","brown","gray"],"style":"photograph","era":"Origins","rx":{"like":7},"shares":1,"nc":0,"wiki":[],"other":[],"tracks":[],"ext":[],"cur":false},{"n":65,"fbid":"525526084154015","date":"2013-01-23","title":"(no caption) AT-AT on snowy road","cap":"(no caption)","desc":"Star Wars AT-AT walker on snowy road; power lines, guardrails, snowy landscape.","motifs":["AT-AT","Star Wars","snow","walker"],"fams":["scifi","space"],"palette":["gray","white"],"style":"photograph","era":"Origins","rx":{"like":15},"shares":null,"nc":8,"wiki":["Turing_test","Milton_Keynes"],"other":[],"tracks":[{"id":"4spkJG5cndAWgMH1ESF1iQ","t":"Give It Your Choir - Instrumental"},{"id":"5Js13zBZUIXnj9WjvmDsEc","t":"Look allas steilas - Original Version"}],"ext":["x2"],"cur":false},{"n":66,"fbid":"523081164398507","date":"2013-01-15","title":"(no caption) Star Trek TOS crew","cap":"(no caption)","desc":"Star Trek TOS crew photo: Kirk gold in captain's chair, Spock blue, McCoy, Scotty, Uhura, Sulu, Chekov on bridge.","motifs":["Star Trek","crew","bridge","sci-fi TV"],"fams":["scifi","space","structures"],"palette":["blue","gold","red","gray"],"style":"TV publicity still","era":"Origins","rx":{"like":1},"shares":null,"nc":1,"wiki":[],"other":[],"tracks":[{"id":"1NU5klGaAJEuHvsVU7iSeL","t":"Enterprise B Bridge"}],"ext":[],"cur":false},{"n":67,"fbid":"521242451249045","date":"2013-01-19","title":"Young Ronald Reagan; caption: 'rendezvous with destiny' speech","cap":"Reagan 'rendezvous with destiny' speech text (repeated)","desc":"B&W portrait of young Ronald Reagan, suit and tie, hands in pockets.","motifs":["Reagan","portrait","Cold War","space race","speech"],"fams":["personal","space"],"palette":["black","white"],"style":"vintage publicity photo","era":"Origins","rx":{"like":3},"shares":2,"nc":26,"wiki":["Janus","Harry_S._Truman","National_Reconnaissance_Operations_Center","USA-247"],"other":["youtube SDI Star Wars documentary","presidency.ucsb Voyager statement","makeagif gif","publicdomainreview Russian Octopus"],"tracks":[{"id":"1YK3Uc9x2Jj36u84naTDEj","t":"Pass-a-grille"},{"id":"5XjrFjghmepMxaV4xuKLo4","t":"Zhong Nan Hai"}],"ext":[],"cur":false},{"n":68,"fbid":"519471151426175","date":"2013-01-15","title":"(no caption) BALANCE signs / hand holding sun collage","cap":"(no caption)","desc":"Collage: street signs ('BALANCE') against cloudy sky; hand holding glowing sun/orb.","motifs":["collage","signs","sun/orb","hand"],"fams":["circles","grids","space"],"palette":["blue sky","orange glow","white"],"style":"photo collage","era":"Origins","rx":{"like":13},"shares":1,"nc":5,"wiki":["Tetralogy"],"other":["youtube Qual-Craft wall jacks","scifi.radio Tetris story"],"tracks":[{"id":"6CxWweyu61N9WSpMQ3oyGS","t":"Tetris Theme (Korobeiniki)"},{"id":"5b8MdTZEx36JxKwJzzz5Xa","t":"Schism"}],"ext":[],"cur":false},{"n":69,"fbid":"510731545633469","date":"2012-12-27","title":"F-16 @ Freedom Lake Park","cap":"9990 46th St N, Pinellas Park, FL","desc":"F-16 fighter jet static display close-up: nose, canopy, 'RESCUE' arrow; US + POW/MIA flags behind.","motifs":["F-16","jet","military","personal photo"],"fams":["personal"],"palette":["gray","red/white/blue"],"style":"photograph","era":"Origins","rx":{"like":2},"shares":null,"nc":2,"wiki":[],"other":[],"tracks":[{"id":"2xchZnVFa7Rvhn0ojJxsup","t":"When Pilots Eject"},{"id":"4JjVuaCubx1MgqtspV5t5i","t":"Dramamine"}],"ext":[],"cur":false},{"n":70,"fbid":"510219562351334","date":"2012-12-26","title":"Angelic embrace (memorial); caption: FB note link","cap":"facebook note 'never forget never again always remember'","desc":"Digital fantasy painting: two winged angelic figures embracing; dark wings, white roses; dark ethereal tones.","motifs":["angels","wings","roses","memorial"],"fams":[],"palette":["dark gray","black","white"],"style":"digital fantasy art","era":"Origins","rx":{"like":6},"shares":null,"nc":3,"wiki":[],"other":["Anne Frank bio","Abigail/Shiloh name meanings"],"tracks":[],"ext":[],"cur":false},{"n":71,"fbid":"502341449805812","date":"2012-12-09","title":"The Neverending Dreamer, Cameron Gray","cap":"parablevisions.com","desc":"'The Neverending Dreamer' (Cameron Gray): multi-armed lotus figure against cosmos; tree grows from head; hands hold pocket watch, orbs, keys; heart glow on chest.","motifs":["dreamer","tree growing from head","pocket watch","orbs","keys","cosmos","multi-armed figure"],"fams":["circles","minds","space","time"],"palette":["silvery blue","white","cosmic dark"],"style":"surreal digital art","era":"Origins","rx":{"like":4,"love":1},"shares":6,"nc":17,"wiki":["IHeartRadio","The_Inner_Light_(Star_Trek:_The_Next_Generation)"],"other":["aeon tree of knowledge banyan","Watchmen quote"],"tracks":[{"id":"4NWBC5Mb3fO8nyEFEbK2xs","t":"Peace"},{"id":"4bSX9WwTJ1L2jrhFIeokIi","t":"Key nell 1"},{"id":"4qxQreMZwLWqfrD9e2dZoz","t":"To Glory"}],"ext":[],"cur":false},{"n":72,"fbid":"498455643527726","date":"2012-11-29","title":"(no caption) water tower with pelicans","cap":"(no caption)","desc":"Looking up at water tower with painted pelicans; bright blue sky, sun glare.","motifs":["water tower","pelicans","looking up","personal photo"],"fams":["personal","structures"],"palette":["blue","white","gray"],"style":"photograph","era":"Origins","rx":{"like":4},"shares":null,"nc":1,"wiki":[],"other":[],"tracks":[{"id":"6Hsn7L7Q9Pz5HoOZByMmaP","t":"I Paint A Design"}],"ext":[],"cur":false},{"n":73,"fbid":"496120013761289","date":"2012-11-23","title":"(no caption) Castillo de San Marcos","cap":"(no caption)","desc":"Man crouching by 'CASTILLO DE SAN MARCOS NATIONAL MONUMENT' sign; stone fort wall, green grass.","motifs":["fort","sign","travel","personal photo"],"fams":["personal","structures"],"palette":["green","gray","blue"],"style":"photograph","era":"Origins","rx":{"like":21,"love":4},"shares":null,"nc":2,"wiki":["Buddhas_of_Bamiyan"],"other":[],"tracks":[{"id":"20jiInofPeC0Gw23CI4w6g","t":"Revisitation"}],"ext":[],"cur":false},{"n":74,"fbid":"409829179057040","date":"2012-05-12","title":"Apostolos tattoo (Greek 'one who is sent'); caption: etymology [OLDEST]","cap":"Etymology of 'apostle' (Greek apostolos), repeated 2x","desc":"Shirtless man's back with tattoo 'ἀπόστολος' (apostolos) across upper back; shoulder tattoos; framed painting on wall. OLDEST COVER.","motifs":["tattoo","Greek text","back","apostle","personal photo","text-on-body"],"fams":["personal","text"],"palette":["skin tones","warm indoor"],"style":"photograph","era":"Origins","rx":{"like":35,"love":3},"shares":1,"nc":49,"wiki":["The_Great_Red_Dragon_paintings","Ceawlin_of_Wessex","Abraham_of_Cyrrhus","Maya_jaguar_gods","Totem_pole","Walk_on_the_Beach","Birdwatching"],"other":["billandted Rufus wiki","trolls Treasure Trolls wiki","youtube kingcrimson234"],"tracks":[{"id":"5DjixNToIl7gYrPJuST6tH","t":"Ebudae"},{"id":"6JH9yWhgbm0y9iAJhCslNc","t":"Handlebars"}],"ext":[],"cur":false}],"edges":[[1,54],[1,36],[1,39],[1,74],[2,16],[2,40],[2,13],[2,23],[2,71],[3,31],[3,24],[3,10],[4,24],[4,25],[4,28],[4,71],[5,36],[5,21],[5,20],[5,22],[5,38],[5,41],[5,23],[5,17],[5,13],[5,40],[5,49],[5,48],[7,35],[7,22],[7,11],[7,15],[7,8],[8,18],[8,13],[8,36],[8,11],[8,20],[8,41],[8,35],[8,46],[8,55],[9,28],[9,19],[9,24],[9,6],[10,49],[10,40],[10,27],[10,47],[11,36],[11,28],[12,41],[12,40],[12,23],[12,21],[12,48],[13,22],[13,60],[14,37],[14,43],[15,47],[15,48],[15,25],[16,41],[16,44],[16,50],[16,61],[16,71],[16,64],[16,27],[16,31],[16,18],[16,36],[17,55],[17,23],[17,41],[17,29],[17,39],[17,20],[17,35],[17,13],[18,27],[18,28],[18,48],[19,23],[19,38],[19,13],[19,17],[19,22],[19,36],[20,36],[20,24],[20,31],[20,17],[20,7],[20,5],[21,60],[21,67],[22,35],[22,16],[23,53],[24,20],[24,35],[24,28],[24,36],[24,54],[25,48],[26,39],[27,60],[27,57],[27,10],[27,31],[27,49],[28,57],[28,36],[28,22],[28,9],[28,67],[29,46],[30,20],[31,55],[31,11],[31,3],[31,27],[33,25],[33,61],[33,43],[34,50],[34,26],[35,46],[35,24],[35,6],[36,56],[39,24],[39,16],[39,15],[39,18],[39,36],[40,47],[40,35],[41,47],[41,60],[41,27],[41,18],[41,33],[42,55],[42,18],[42,4],[42,43],[42,13],[42,68],[44,48],[44,4],[46,24],[46,41],[48,25],[48,28],[48,21],[48,4],[49,31],[49,27],[49,7],[53,36],[53,6],[53,23],[54,71],[54,4],[54,36],[55,28],[55,21],[55,31],[56,21],[56,27],[56,19],[56,26],[56,36],[57,27],[57,28],[60,26],[60,11],[60,12],[61,33],[61,27],[61,50],[61,30],[61,41],[61,25],[65,26],[67,36],[67,1],[67,71],[71,16],[71,20],[71,14],[71,4],[71,18],[71,49],[74,50],[74,24]],"ext":[{"id":"x1"},{"id":"x2"},{"id":"x3"},{"id":"x4"}]};
+
+      var ERAS = [
+        { name: "Machine Dreams", range: "2022 – 2025", css: "--node-md" },
+        { name: "Quiet Years", range: "2015 – 2020", css: "--node-qy" },
+        { name: "The Gallery", range: "2013 – 2015", css: "--node-gal" },
+        { name: "Origins", range: "2012 – 2013", css: "--node-or" }
+      ];
+      var FAMILY_LABELS = {
+        space: "Space", structures: "Structures", circles: "Circles & rings", grids: "Grids",
+        text: "Text & language", minds: "Minds & machines", personal: "Personal", books: "Books",
+        scifi: "Sci-fi", time: "Time & clocks", transport: "Transport", history: "History",
+        music: "Music", water: "Water", robots: "Robots"
+      };
+      var PALETTE_NAMES = {
+        black: "#1b1b1b", white: "#f2f2f2", red: "#c0392b", orange: "#e67e22", gold: "#c9a227",
+        yellow: "#e3c93f", green: "#3f9e4d", teal: "#2a9d8f", cyan: "#37b6ce", blue: "#3a6bc5",
+        navy: "#22355e", purple: "#7d53c2", violet: "#8b6fd8", magenta: "#c7439b", pink: "#e58bb1",
+        brown: "#8a5a33", tan: "#c8a165", cream: "#e8dcc0", beige: "#d6c6a5", grey: "#8d99a5",
+        gray: "#8d99a5", silver: "#c0c6cc", ochre: "#cc7722", rust: "#a44a2a", sepia: "#96754a",
+        "red-ochre": "#a0522d", neon: "#7df9ff", dark: "#23272e", light: "#e8e4da", mono: "#9aa0a6"
+      };
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+      function fmtDate(iso) {
+        var p = iso.split("-");
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return months[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
+      }
+      function shortDate(iso) {
+        var p = iso.split("-");
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return months[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+
+      /* ---------- derived structures ---------- */
+      var byN = {};
+      PB.photos.forEach(function (p) { byN[p.n] = p; });
+      var outLinks = {}, inLinks = {};
+      PB.photos.forEach(function (p) { outLinks[p.n] = []; inLinks[p.n] = []; });
+      PB.edges.forEach(function (e) { outLinks[e[0]].push(e[1]); inLinks[e[1]].push(e[0]); });
+      var mutual = {};
+      PB.edges.forEach(function (e) { mutual[e[0] + ">" + e[1]] = true; });
+      function isMutual(a, b) { return !!(mutual[a + ">" + b] && mutual[b + ">" + a]); }
+      var extFrom = {};
+      PB.ext.forEach(function (x) { extFrom[x.id] = []; });
+      PB.photos.forEach(function (p) { p.ext.forEach(function (x) { extFrom[x].push(p.n); }); });
+      function degree(n) { return outLinks[n].length + inLinks[n].length; }
+      function rxTotal(p) {
+        var t = 0;
+        for (var k in p.rx) t += p.rx[k];
+        return t;
+      }
+      var familyCounts = {};
+      PB.photos.forEach(function (p) {
+        p.fams.forEach(function (f) { familyCounts[f] = (familyCounts[f] || 0) + 1; });
+      });
+      var familyList = Object.keys(familyCounts).sort(function (a, b) { return familyCounts[b] - familyCounts[a]; });
+
+      /* ---------- state ---------- */
+      var state = {
+        selected: null, hovered: null,
+        family: null, era: null, query: "",
+        showEdges: true, showLabels: false,
+        edgesDirty: true
+      };
+
+      function matchesSearch(p) {
+        if (!state.query) return true;
+        var hay = (p.title + " " + p.desc + " " + p.style + " " + p.era + " " + p.motifs.join(" ") +
+          " " + p.fams.join(" ") + " #" + p.n).toLowerCase();
+        return hay.indexOf(state.query) !== -1;
+      }
+      function nodeEmphasis(id) {
+        // returns 1 (full), 0.55 (soft), 0.16 (dim)
+        if (state.selected != null) {
+          if (id === state.selected) return 1;
+          var selN = typeof state.selected === "number" ? state.selected : null;
+          if (selN != null && typeof id === "number" &&
+              (outLinks[selN].indexOf(id) !== -1 || inLinks[selN].indexOf(id) !== -1)) return 1;
+          if (selN != null && typeof id === "string" && byN[selN] && byN[selN].ext.indexOf(id) !== -1) return 1;
+          if (selN == null && typeof id === "number" && extFrom[state.selected] &&
+              extFrom[state.selected].indexOf(id) !== -1) return 1;
+          return 0.16;
+        }
+        if (state.family && !(typeof id === "number" && byN[id].fams.indexOf(state.family) !== -1)) return 0.16;
+        if (state.era && !(typeof id === "number" && byN[id].era === state.era)) return 0.16;
+        if (state.query && !(typeof id === "number" && matchesSearch(byN[id]))) return 0.16;
+        return 1;
+      }
+
+      /* ---------- family chips ---------- */
+      var chipsEl = document.getElementById("family-chips");
+      var chipsHtml = '<span class="chips-label">Motif families</span>';
+      familyList.forEach(function (f) {
+        chipsHtml += '<button class="chip" data-family="' + esc(f) + '" aria-pressed="false">' +
+          esc(FAMILY_LABELS[f] || f) + ' <span class="ct">' + familyCounts[f] + "</span></button>";
+      });
+      chipsEl.innerHTML = chipsHtml;
+      chipsEl.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-family]");
+        if (!b) return;
+        var f = b.getAttribute("data-family");
+        state.family = state.family === f ? null : f;
+        chipsEl.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-family") === state.family ? "true" : "false");
+        });
+        requestDraw();
+      });
+      function setFamily(f) {
+        state.family = f;
+        chipsEl.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-family") === f ? "true" : "false");
+        });
+        requestDraw();
+      }
+
+      /* ---------- era legend ---------- */
+      var legendEl = document.getElementById("era-legend");
+      var eraColor = {};
+      ERAS.forEach(function (e) { eraColor[e.name] = cssVar(e.css); });
+      var legendHtml = "";
+      ERAS.forEach(function (e) {
+        legendHtml += '<button class="lg" data-era="' + esc(e.name) + '" aria-pressed="false">' +
+          '<span class="dot" style="background:' + eraColor[e.name] + '"></span>' + esc(e.name) +
+          ' <span class="rg">' + e.range + "</span></button>";
+      });
+      legendHtml += '<span class="lg" style="cursor:default"><span class="dot" style="background:' + cssVar("--node-ext") + '"></span>External reference</span>';
+      legendHtml += '<span class="hint">Bigger node = more connections. Click an era to isolate it.</span>';
+      legendEl.innerHTML = legendHtml;
+      legendEl.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-era]");
+        if (!b) return;
+        var e = b.getAttribute("data-era");
+        state.era = state.era === e ? null : e;
+        legendEl.querySelectorAll("[data-era]").forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-era") === state.era ? "true" : "false");
+        });
+        requestDraw();
+      });
+
+      /* ---------- detail panel ---------- */
+      var panel = document.getElementById("panel");
+      function fbUrl(fbid) { return "https://www.facebook.com/photo/?fbid=" + fbid + "&set=a.409829172390374"; }
+      function coverButton(n, showMutualFrom) {
+        var p = byN[n];
+        var mut = showMutualFrom != null && isMutual(showMutualFrom, n) ? '<span class="mutual">two-way</span>' : "";
+        return '<button type="button" class="cov-link" data-jump="' + n + '">' +
+          '<span class="cn">#' + n + '</span><span class="ct2">' + esc(p.title) + "</span>" + mut +
+          '<span class="cd">' + shortDate(p.date) + "</span></button>";
+      }
+      function sortCov(arr, from) {
+        return arr.slice().sort(function (a, b) {
+          var m = (isMutual(from, b) ? 1 : 0) - (isMutual(from, a) ? 1 : 0);
+          return m !== 0 ? m : a - b;
+        });
+      }
+
+      function openPanel(id) {
+        var html = '<button type="button" class="panel-close" id="panel-close" aria-label="Close details">×</button><div class="panel-scroll">';
+        if (typeof id === "string") {
+          var from = (extFrom[id] || []).slice().sort(function (a, b) { return a - b; });
+          html += '<div class="p-meta"><span class="p-num">EXT</span>' +
+            '<span class="p-era" style="color:' + cssVar("--node-ext") + ';border-color:' + cssVar("--node-ext") + '">Outside the album</span></div>';
+          html += '<h3 class="p-title">External reference</h3>';
+          html += '<p class="p-desc">A photo Jacob\'s comments link to that lives outside this cover-photo album, so it has no catalog entry of its own here. It is kept on the map rather than dropped: the footnote still points at it.</p>';
+          html += '<div class="p-h">Referenced from</div>';
+          from.forEach(function (n) { html += coverButton(n, null); });
+          if (!from.length) html += '<p class="p-empty">No references resolved.</p>';
+        } else {
+          var p = byN[id];
+          var col = eraColor[p.era];
+          html += '<div class="p-meta"><span class="p-num">#' + p.n + "</span>" +
+            '<span class="p-era" style="color:' + col + ";border-color:" + col + '">' + esc(p.era) + "</span>" +
+            '<span class="p-date">' + fmtDate(p.date) + "</span></div>";
+          html += '<h3 class="p-title">' + esc(p.title) + "</h3>";
+          if (p.cur) html += '<span class="p-badge">Still the displayed cover</span>';
+          if (inLinks[p.n].length >= 14) html += '<span class="p-badge">Most-referenced cover in the album</span>';
+          if (degree(p.n) === 0) html += '<span class="p-badge grey">Loose thread — no cross-links yet</span>';
+          html += '<p class="p-desc">' + esc(p.desc) + "</p>";
+          if (p.cap && p.cap !== p.title)
+            html += '<p class="p-cap">Caption / source note: ' + esc(p.cap) + "</p>";
+
+          html += '<div class="p-h">Motifs in the image</div><div class="tagrow">' +
+            p.motifs.map(function (m) { return '<span class="tag">' + esc(m) + "</span>"; }).join("") + "</div>";
+          html += '<div class="p-h">Motif families — tap to filter the map</div><div class="tagrow">' +
+            p.fams.map(function (f) {
+              return '<button type="button" class="tag" data-fam="' + esc(f) + '">' + esc(FAMILY_LABELS[f] || f) + "</button>";
+            }).join("") + "</div>";
+
+          html += '<div class="p-h">Palette &amp; style</div><div class="swatches">' +
+            p.palette.map(function (c) {
+              var key = c.toLowerCase().replace(/\s+/g, " ").trim();
+              var hex = PALETTE_NAMES[key] || PALETTE_NAMES[key.split(" ").pop()] || "#9aa0a6";
+              return '<span class="sw" style="background:' + hex + '" title="' + esc(c) + '"></span>';
+            }).join("") + '<span class="sw-label">' + p.palette.map(esc).join(", ") + "</span></div>" +
+            '<p class="p-style">Style: ' + esc(p.style) + "</p>";
+
+          var rxParts = [];
+          if (p.rx.like) rxParts.push(["Like", p.rx.like]);
+          if (p.rx.love) rxParts.push(["Love", p.rx.love]);
+          if (p.rx.wow) rxParts.push(["Wow", p.rx.wow]);
+          html += '<div class="p-h">How it landed</div><div class="rxrow">' +
+            rxParts.map(function (r) {
+              return '<span class="rx"><span class="rv">' + r[1] + '</span><span class="rl">' + r[0] + "</span></span>";
+            }).join("") +
+            (p.shares != null ? '<span class="rx"><span class="rv">' + p.shares + '</span><span class="rl">Shares</span></span>' : "") +
+            '<span class="rx"><span class="rv">' + p.nc + '</span><span class="rl">Comments</span></span></div>';
+
+          if (p.tracks.length) {
+            html += '<div class="p-h">Soundtrack in the comments</div><ul class="linklist">' +
+              p.tracks.map(function (t) {
+                return '<li><a href="https://open.spotify.com/track/' + esc(t.id) + '" target="_blank" rel="noopener">' + esc(t.t) + "</a></li>";
+              }).join("") + "</ul>";
+          }
+          if (p.wiki.length) {
+            html += '<div class="p-h">Wikipedia rabbit holes</div><ul class="linklist">' +
+              p.wiki.map(function (w) {
+                return '<li><a href="https://en.wikipedia.org/wiki/' + esc(w) + '" target="_blank" rel="noopener">' +
+                  esc(w.replace(/_/g, " ")) + "</a></li>";
+              }).join("") + "</ul>";
+          }
+          if (p.other.length) {
+            html += '<div class="p-h">Also in the comments</div><ul class="linklist">' +
+              p.other.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>";
+          }
+
+          var outs = sortCov(outLinks[p.n], p.n);
+          html += '<div class="p-h">His comments point to (' + outs.length + ")</div>";
+          if (outs.length) outs.forEach(function (n) { html += coverButton(n, p.n); });
+          else html += '<p class="p-empty">No covers linked from this one\'s comments.</p>';
+          p.ext.forEach(function (x) {
+            html += '<span class="ext-link">→ an external reference (outside this album) — find it as the grey node labelled EXT</span>';
+          });
+
+          var ins = sortCov(inLinks[p.n], p.n);
+          html += '<div class="p-h">Pointed to by (' + ins.length + ")</div>";
+          if (ins.length) ins.forEach(function (n) { html += coverButton(n, p.n); });
+          else html += '<p class="p-empty">No other cover\'s comments link here yet.</p>';
+
+          html += '<a class="fb-btn" href="' + fbUrl(p.fbid) + '" target="_blank" rel="noopener">View on Facebook</a>';
+        }
+        html += "</div>";
+        panel.innerHTML = html;
+        panel.classList.add("open");
+        document.getElementById("panel-close").addEventListener("click", closePanel);
+        panel.querySelectorAll("[data-jump]").forEach(function (b) {
+          b.addEventListener("click", function () { focusCover(parseInt(b.getAttribute("data-jump"), 10)); });
+        });
+        panel.querySelectorAll("[data-fam]").forEach(function (b) {
+          b.addEventListener("click", function () { setFamily(b.getAttribute("data-fam")); });
+        });
+        var sc = panel.querySelector(".panel-scroll");
+        if (sc) sc.scrollTop = 0;
+      }
+      function closePanel() {
+        panel.classList.remove("open");
+        state.selected = null;
+        syncSelectionUI();
+        requestDraw();
+      }
+
+      /* ---------- timeline ---------- */
+      var ROWH = 46;
+      var tlRows = document.getElementById("tl-rows");
+      var tlYears = document.getElementById("tl-years");
+      var t0 = Date.UTC(2012, 0, 1), t1 = Date.UTC(2025, 6, 1);
+      function dateX(iso) {
+        var p = iso.split("-");
+        var t = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+        return ((t - t0) / (t1 - t0) * 100).toFixed(2) + "%";
+      }
+      var tlHtml = "";
+      ERAS.forEach(function (e, i) {
+        var y = 14 + i * ROWH;
+        tlHtml += '<span class="tl-rowlabel" style="top:' + y + 'px;color:' + eraColor[e.name] + '">' + esc(e.name) + "</span>";
+      });
+      tlHtml += '<div class="tl-field" style="height:' + (14 + 3 * ROWH + 26) + 'px">';
+      ERAS.forEach(function (e, i) {
+        var y = 14 + i * ROWH;
+        tlHtml += '<span class="tl-band" style="top:' + y + 'px"></span>';
+      });
+      var subOffsets = [0, -13, 13, -7, 7, -16, 16];
+      var eraRank = {};
+      ERAS.forEach(function (e) {
+        eraRank[e.name] = PB.photos.filter(function (p) { return p.era === e.name; })
+          .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      });
+      PB.photos.forEach(function (p) {
+        var i = ERAS.findIndex(function (e) { return e.name === p.era; });
+        var rank = eraRank[p.era].indexOf(p);
+        var y = 14 + i * ROWH + subOffsets[rank % subOffsets.length];
+        tlHtml += '<button type="button" class="tl-dot" data-tl="' + p.n + '" title="#' + p.n + " · " + esc(p.title) +
+          " · " + shortDate(p.date) + '" style="left:' + dateX(p.date) + ";top:" + y + "px;background:" + eraColor[p.era] + '" aria-label="Open cover #' + p.n + ": " + esc(p.title) + '"></button>';
+      });
+      tlHtml += "</div>";
+      tlRows.innerHTML = tlHtml;
+      var yrHtml = "";
+      for (var yr = 2012; yr <= 2025; yr++) {
+        yrHtml += '<span class="tl-year" style="left:' + dateX(yr + "-01-01") + '">' + yr + "</span>";
+      }
+      tlYears.innerHTML = yrHtml;
+      tlRows.addEventListener("click", function (ev) {
+        var d = ev.target.closest("[data-tl]");
+        if (d) focusCover(parseInt(d.getAttribute("data-tl"), 10), true);
+      });
+
+      /* ---------- patterns ---------- */
+      var PATTERNS = [
+        {
+          t: "Four eras, wired sideways",
+          b: "The covers fall into four eras, but the comment-links ignore the calendar. The 2024 AI oil painting of a wristwatch (#7) reaches back ten years to a 2014 macro shot of Patek Philippe movements (#35). An 1829 satirical engraving of imagined vacuum-tube aircraft (#9) and Charles Dellschau's 1900s airship drawings (#28) point at each other — retro-futurism shaking hands across 180 years.",
+          j: [7, 35, 9, 28]
+        },
+        {
+          t: "Circles keep coming back",
+          b: "Fifteen of the 74 covers are built around a ring: labyrinths, wheels, vortexes, gyroscopes, glowing orbs, the circular Dharma Initiative hatch emblem (#48), and the concentric songlines of a Tingari Dreaming dot painting (#18). It is the most repeated geometry in the album, and it shows up in every era.",
+          j: [48, 18, 40]
+        },
+        {
+          t: "Space is the home key",
+          b: "Nineteen covers — the largest family — look outward: the Pale Blue Dot (#3), the Laniakea supercluster map (#31), a terraforming Mars sequence (#6), the Arecibo message beamed at the stars in 1974 (#11), and a home SETI screensaver from 2013 (#49). The two cosmic-scale covers, #3 and #31, link to each other.",
+          j: [3, 31, 6, 11, 49]
+        },
+        {
+          t: "The footnote network",
+          b: "Every visible comment on every cover is Jacob's own — 883 counted across the album — and nearly all of them are links. Resolved against the album, they form 200 directed edges. The most prolific annotators: the AI cloudscape (#5, 12 outgoing links), Energy Spike (#16, 10), the DALL·E Library of Babel (#8, 9), and an 1880 engraving of Devils Tower (#17, 8).",
+          j: [5, 16, 8, 17]
+        },
+        {
+          t: "The gravitational center",
+          b: "<strong>#36</strong> — a vinyl LP cut into the shape of Bender's head — is referenced by 14 other covers, more than anything else here, across all thirteen years. It is the album in miniature: a music object shaped like a machine, the two threads that run through everything. Its own comments link the Voyager Golden Record, the Wow! signal, and Samuel Morse.",
+          j: [36]
+        },
+        {
+          t: "The Transformers paradox",
+          b: "The cover actually displayed on the profile is still <strong>#61</strong>: a Transformers movie poster from March 2013. Its comments, added years later, link “Attention Is All You Need” — the 2017 paper that introduced the transformer architecture — and the Wikipedia article on transformer models. A 2013 movie poster, retroactively wired into machine learning.",
+          j: [61]
+        },
+        {
+          t: "Jacob's tapestry",
+          b: "Cover <strong>#55</strong> is a LOST still literally titled “Jacob's Tapestry”: the show's Jacob at his loom, weaving threads into a picture only he can see. Beside the Dharma hatch jigsaw (#48), it works as the album's quiet mission statement — a weaving, not a line, signed with the weaver's own name.",
+          j: [55, 48]
+        },
+        {
+          t: "Shared soundtracks",
+          b: "The same Spotify tracks annotate covers years apart, stitching eras together by ear. “Infinite Reflection,” “Nameless,” and “No More Mirrors” appear under both the 2023 cover Communication (#10) and the 2020 Tingari Dreaming painting (#18); “Says” and “Memory Box” tie #10 to the 2016 ParkeHarrison photograph (#24).",
+          j: [10, 18, 24]
+        }
+      ];
+      var patEl = document.getElementById("patterns");
+      patEl.innerHTML = PATTERNS.map(function (pt, i) {
+        return '<article class="pattern"><span class="pn">Pattern ' + (i + 1) + " / 8</span><h3>" + pt.t + "</h3><p>" + pt.b + "</p>" +
+          '<div class="jumps">' + pt.j.map(function (n) {
+            return '<button type="button" class="jump" data-jump="' + n + '">#' + n + " · " + esc(byN[n].title.length > 34 ? byN[n].title.slice(0, 34) + "…" : byN[n].title) + "</button>";
+          }).join("") + "</div></article>";
+      }).join("");
+      patEl.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-jump]");
+        if (b) focusCover(parseInt(b.getAttribute("data-jump"), 10), true);
+      });
+
+      /* ---------- index list ---------- */
+      var idxList = document.getElementById("idx-list");
+      var idxCount = document.getElementById("idx-count");
+      var idxSort = document.getElementById("idx-sort");
+      function renderIndex() {
+        var arr = PB.photos.filter(matchesSearch);
+        var mode = idxSort.value;
+        arr.sort(function (a, b) {
+          if (mode === "oldest") return b.n - a.n;
+          if (mode === "linked") return degree(b.n) - degree(a.n) || a.n - b.n;
+          if (mode === "reacted") return rxTotal(b) - rxTotal(a) || a.n - b.n;
+          return a.n - b.n;
+        });
+        if (!arr.length) {
+          idxList.innerHTML = '<div class="idx-none">No covers match that search.</div>';
+        } else {
+          idxList.innerHTML = arr.map(function (p) {
+            var d = degree(p.n);
+            return '<button type="button" class="idx-row" data-jump="' + p.n + '">' +
+              '<span class="idx-n">#' + p.n + '</span>' +
+              '<span class="idx-dot" style="background:' + eraColor[p.era] + '"></span>' +
+              '<span class="idx-t">' + esc(p.title) + '<span class="idx-cap">' + esc(p.cap) + "</span></span>" +
+              '<span class="idx-deg">' + (d ? d + " link" + (d === 1 ? "" : "s") : "unlinked") + "</span>" +
+              '<span class="idx-d">' + shortDate(p.date) + "</span></button>";
+          }).join("");
+        }
+        idxCount.textContent = arr.length + " of 74 covers";
+        markSelectedRows();
+      }
+      idxSort.addEventListener("change", renderIndex);
+      idxList.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-jump]");
+        if (b) focusCover(parseInt(b.getAttribute("data-jump"), 10), true);
+      });
+      function markSelectedRows() {
+        idxList.querySelectorAll(".idx-row").forEach(function (r) {
+          r.classList.toggle("sel", state.selected != null && r.getAttribute("data-jump") === String(state.selected));
+        });
+        tlRows.querySelectorAll(".tl-dot").forEach(function (d) {
+          d.classList.toggle("sel", state.selected != null && d.getAttribute("data-tl") === String(state.selected));
+        });
+      }
+      function syncSelectionUI() { markSelectedRows(); }
+
+      /* ---------- selection ---------- */
+      function selectCover(id, openIt) {
+        state.selected = id;
+        if (openIt) openPanel(id);
+        syncSelectionUI();
+        requestDraw();
+      }
+      function focusCover(n, scroll) {
+        selectCover(n, true);
+        var node = simNodes[n];
+        if (node) flyTo(node);
+        if (scroll) document.getElementById("stage").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      }
+
+      /* ---------- controls ---------- */
+      var searchInput = document.getElementById("search");
+      var searchTimer = null;
+      searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.query = searchInput.value.trim().toLowerCase();
+          renderIndex();
+          requestDraw();
+        }, 120);
+      });
+      var tglEdges = document.getElementById("tgl-edges");
+      tglEdges.addEventListener("click", function () {
+        state.showEdges = !state.showEdges;
+        tglEdges.setAttribute("aria-pressed", state.showEdges ? "true" : "false");
+        requestDraw();
+      });
+      var tglLabels = document.getElementById("tgl-labels");
+      tglLabels.addEventListener("click", function () {
+        state.showLabels = !state.showLabels;
+        tglLabels.setAttribute("aria-pressed", state.showLabels ? "true" : "false");
+        requestDraw();
+      });
+      document.getElementById("tgl-reset").addEventListener("click", function () {
+        state.family = null; state.era = null; state.query = "";
+        searchInput.value = "";
+        chipsEl.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        legendEl.querySelectorAll("[data-era]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        closePanel();
+        fitCamera(true);
+        renderIndex();
+        requestDraw();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && panel.classList.contains("open")) closePanel();
+      });
+
+      /* ---------- graph engine ---------- */
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var stage = document.getElementById("stage");
+      var canvas = document.getElementById("graph");
+      var ctx = canvas.getContext("2d");
+      var tooltip = document.getElementById("tooltip");
+      var W = 0, H = 0, DPR = 1;
+
+      var seed = 1234567;
+      function rand() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+
+      var simNodes = {};   // n -> node
+      var extNodes = {};   // xid -> node
+      var allNodes = [];
+      var ERA_SEED = {
+        "Machine Dreams": [-0.55, -0.5], "The Gallery": [0.55, -0.35],
+        "Origins": [0.15, 0.55], "Quiet Years": [-0.6, 0.45]
+      };
+      PB.photos.forEach(function (p) {
+        var c = ERA_SEED[p.era] || [0, 0];
+        var r = 6 + Math.sqrt(degree(p.n)) * 3.1;
+        var node = {
+          id: p.n, photo: p, ext: false,
+          x: c[0] * 330 + (rand() - 0.5) * 190,
+          y: c[1] * 240 + (rand() - 0.5) * 160,
+          vx: 0, vy: 0, r: r, fx: null, fy: null
+        };
+        simNodes[p.n] = node; allNodes.push(node);
+      });
+      PB.ext.forEach(function (x, i) {
+        var node = {
+          id: x.id, photo: null, ext: true,
+          x: Math.cos(i * 1.9 + 0.6) * 300, y: Math.sin(i * 1.9 + 0.6) * 230,
+          vx: 0, vy: 0, r: 9, fx: null, fy: null
+        };
+        extNodes[x.id] = node; allNodes.push(node);
+      });
+      var simEdges = PB.edges.map(function (e) { return [simNodes[e[0]], simNodes[e[1]]]; });
+      PB.photos.forEach(function (p) {
+        p.ext.forEach(function (x) { simEdges.push([simNodes[p.n], extNodes[x]]); });
+      });
+
+      var cam = { x: 0, y: 0, k: 1 };
+      var camTarget = null;
+      function fitCamera(animate) {
+        if (!W) return;
+        var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        allNodes.forEach(function (n) {
+          minX = Math.min(minX, n.x - n.r); maxX = Math.max(maxX, n.x + n.r);
+          minY = Math.min(minY, n.y - n.r); maxY = Math.max(maxY, n.y + n.r);
+        });
+        var bw = Math.max(60, maxX - minX), bh = Math.max(60, maxY - minY);
+        var k = Math.min(W / bw, H / bh) * 0.92;
+        var t = { x: W / 2 - (minX + bw / 2) * k, y: H / 2 - (minY + bh / 2) * k, k: k };
+        if (animate && !reducedMotion) camTarget = t;
+        else { cam = t; camTarget = null; }
+      }
+      function flyTo(node) {
+        var k = Math.max(cam.k, 1.05);
+        camTarget = { x: W / 2 - node.x * k, y: H / 2 - node.y * k, k: k };
+        if (reducedMotion) { cam = camTarget; camTarget = null; }
+      }
+
+      function tickSim() {
+        var i, j, a, b, dx, dy, d2, d, f;
+        for (i = 0; i < allNodes.length; i++) {
+          a = allNodes[i];
+          for (j = i + 1; j < allNodes.length; j++) {
+            b = allNodes[j];
+            dx = a.x - b.x; dy = a.y - b.y;
+            d2 = dx * dx + dy * dy;
+            if (d2 < 1) { dx = rand() - 0.5; dy = rand() - 0.5; d2 = 1; }
+            d = Math.sqrt(d2);
+            var minD = a.r + b.r + 14;
+            f = 2600 / d2;
+            if (d < minD) f += (minD - d) * 0.02;
+            var ux = dx / d, uy = dy / d;
+            a.vx += ux * f; a.vy += uy * f;
+            b.vx -= ux * f; b.vy -= uy * f;
+          }
+        }
+        for (i = 0; i < simEdges.length; i++) {
+          a = simEdges[i][0]; b = simEdges[i][1];
+          dx = b.x - a.x; dy = b.y - a.y;
+          d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var rest = 105 + (a.r + b.r) * 1.1;
+          f = (d - rest) * 0.012;
+          a.vx += (dx / d) * f * d * 0.09; a.vy += (dy / d) * f * d * 0.09;
+          b.vx -= (dx / d) * f * d * 0.09; b.vy -= (dy / d) * f * d * 0.09;
+        }
+        for (i = 0; i < allNodes.length; i++) {
+          a = allNodes[i];
+          a.vx += -a.x * 0.0022; a.vy += -a.y * 0.0022;
+          if (a.fx != null) { a.x = a.fx; a.y = a.fy; a.vx = 0; a.vy = 0; }
+          else {
+            a.vx *= 0.82; a.vy *= 0.82;
+            var sp = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+            if (sp > 9) { a.vx = a.vx / sp * 9; a.vy = a.vy / sp * 9; }
+            a.x += a.vx; a.y += a.vy;
+          }
+        }
+      }
+
+      function worldToScreen(x, y) { return [x * cam.k + cam.x, y * cam.k + cam.y]; }
+      function screenToWorld(x, y) { return [(x - cam.x) / cam.k, (y - cam.y) / cam.k]; }
+
+      function draw() {
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var edgeBase = dark ? "rgba(160,195,240,0.13)" : "rgba(226,238,252,0.20)";
+        var edgeDim = dark ? "rgba(160,195,240,0.035)" : "rgba(226,238,252,0.05)";
+        var edgeHi = cssVar("--accent");
+        var labelCol = dark ? "rgba(232,240,252,0.92)" : "rgba(233,242,253,0.95)";
+        var subCol = dark ? "rgba(160,180,210,0.75)" : "rgba(190,208,235,0.8)";
+
+        if (state.showEdges) {
+          for (var i = 0; i < simEdges.length; i++) {
+            var a = simEdges[i][0], b = simEdges[i][1];
+            var ea = nodeEmphasis(a.id), eb = nodeEmphasis(b.id);
+            var e = Math.min(ea, eb);
+            var hi = state.selected != null && e === 1;
+            if (!hi && e <= 0.16 && (state.selected != null || state.family || state.era || state.query)) {
+              ctx.strokeStyle = edgeDim; ctx.lineWidth = 1;
+            } else if (hi) {
+              ctx.strokeStyle = edgeHi; ctx.globalAlpha = 0.75; ctx.lineWidth = 1.4;
+            } else {
+              ctx.strokeStyle = edgeBase; ctx.lineWidth = 1;
+            }
+            var pa = worldToScreen(a.x, a.y), pb = worldToScreen(b.x, b.y);
+            var dx = pb[0] - pa[0], dy = pb[1] - pa[1];
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var bend = Math.min(26, dist * 0.16);
+            var mx = (pa[0] + pb[0]) / 2 - dy / dist * bend;
+            var my = (pa[1] + pb[1]) / 2 + dx / dist * bend;
+            ctx.beginPath();
+            ctx.moveTo(pa[0], pa[1]);
+            ctx.quadraticCurveTo(mx, my, pb[0], pb[1]);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            // arrowhead
+            var t = 0.94;
+            var qx = (1 - t) * (1 - t) * pa[0] + 2 * (1 - t) * t * mx + t * t * pb[0];
+            var qy = (1 - t) * (1 - t) * pa[1] + 2 * (1 - t) * t * my + t * t * pb[1];
+            var ang = Math.atan2(pb[1] - qy, pb[0] - qx);
+            var ah = 5 + cam.k * 1.2;
+            ctx.beginPath();
+            ctx.moveTo(pb[0] - Math.cos(ang) * (b.r * cam.k + 1), pb[1] - Math.sin(ang) * (b.r * cam.k + 1));
+            ctx.lineTo(
+              pb[0] - Math.cos(ang) * (b.r * cam.k + ah + 2) - Math.sin(ang) * ah * 0.45,
+              pb[1] - Math.sin(ang) * (b.r * cam.k + ah + 2) + Math.cos(ang) * ah * 0.45
+            );
+            ctx.lineTo(
+              pb[0] - Math.cos(ang) * (b.r * cam.k + ah + 2) + Math.sin(ang) * ah * 0.45,
+              pb[1] - Math.sin(ang) * (b.r * cam.k + ah + 2) - Math.cos(ang) * ah * 0.45
+            );
+            ctx.closePath();
+            ctx.fillStyle = ctx.strokeStyle;
+            ctx.fill();
+          }
+        }
+
+        for (var n = 0; n < allNodes.length; n++) {
+          var node = allNodes[n];
+          var emp = nodeEmphasis(node.id);
+          var pos = worldToScreen(node.x, node.y);
+          var R = node.r * cam.k;
+          var col = node.ext ? cssVar("--node-ext") : eraColor[node.photo.era];
+          ctx.globalAlpha = emp === 1 ? 1 : emp === 0.55 ? 0.55 : 0.16;
+          // halo
+          ctx.beginPath();
+          ctx.fillStyle = col;
+          ctx.globalAlpha = (emp === 1 ? 0.16 : 0.08) * (node.ext ? 0.6 : 1);
+          ctx.arc(pos[0], pos[1], R * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = emp === 1 ? 1 : emp === 0.16 ? 0.25 : 0.7;
+          ctx.beginPath();
+          ctx.arc(pos[0], pos[1], R, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          if (!node.ext && node.photo.cur) {
+            ctx.beginPath();
+            ctx.arc(pos[0], pos[1], R + 4.5, 0, Math.PI * 2);
+            ctx.strokeStyle = cssVar("--accent");
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          if (state.selected === node.id || state.hovered === node.id) {
+            ctx.beginPath();
+            ctx.arc(pos[0], pos[1], R + 3, 0, Math.PI * 2);
+            ctx.strokeStyle = labelCol;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+          // number label
+          ctx.globalAlpha = emp === 1 ? 1 : 0.3;
+          ctx.fillStyle = node.ext ? (dark ? "#0b101c" : "#101623") : (dark ? "#05080f" : "#f4f8ff");
+          ctx.font = "600 " + Math.max(8, Math.min(R * 0.85, 13)) + 'px "IBM Plex Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          if (R >= 7.5) ctx.fillText(node.ext ? "EXT" : "#" + node.id, pos[0], pos[1] + 0.5);
+          // title label
+          var showTitle = node.ext === false &&
+            (state.showLabels || state.hovered === node.id || state.selected === node.id ||
+             (emp === 1 && degree(node.id) >= 10 && cam.k > 0.55));
+          if (showTitle) {
+            ctx.font = "500 11px " + '"IBM Plex Sans", sans-serif';
+            var title = node.photo.title;
+            if (title.length > 42) title = title.slice(0, 42) + "…";
+            ctx.fillStyle = labelCol;
+            ctx.fillText(title, pos[0], pos[1] + R + 13);
+          }
+          if (node.ext && (state.hovered === node.id || state.selected === node.id)) {
+            ctx.font = "500 11px " + '"IBM Plex Sans", sans-serif';
+            ctx.fillStyle = subCol;
+            ctx.fillText("external reference", pos[0], pos[1] + R + 13);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      /* ---------- interaction ---------- */
+      function resize() {
+        var r = stage.getBoundingClientRect();
+        DPR = Math.min(2, window.devicePixelRatio || 1);
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        requestDraw();
+      }
+      var needDraw = true;
+      function requestDraw() { needDraw = true; }
+      var settleFrames = 0;
+      function frame() {
+        if (camTarget) {
+          cam.x += (camTarget.x - cam.x) * 0.14;
+          cam.y += (camTarget.y - cam.y) * 0.14;
+          cam.k += (camTarget.k - cam.k) * 0.14;
+          if (Math.abs(camTarget.x - cam.x) < 0.4 && Math.abs(camTarget.y - cam.y) < 0.4 && Math.abs(camTarget.k - cam.k) < 0.002) {
+            cam = camTarget; camTarget = null;
+          }
+          needDraw = true;
+        }
+        if (simActive) {
+          tickSim();
+          settleFrames++;
+          if (settleFrames > 260 && !dragNode) simActive = false;
+          needDraw = true;
+        }
+        if (needDraw) { draw(); needDraw = false; }
+        requestAnimationFrame(frame);
+      }
+      var simActive = false;
+      for (var s = 0; s < 300; s++) tickSim();
+
+      var dragNode = null, panning = null, pointers = {}, pinchD = 0, moved = 0;
+      function evPos(ev) {
+        var r = canvas.getBoundingClientRect();
+        return [ev.clientX - r.left, ev.clientY - r.top];
+      }
+      function pick(x, y) {
+        var w = screenToWorld(x, y);
+        var best = null, bestD = 1e9;
+        for (var i = 0; i < allNodes.length; i++) {
+          var nd = allNodes[i];
+          var dx = nd.x - w[0], dy = nd.y - w[1];
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var thresh = nd.r + 6 / cam.k;
+          if (d < thresh && d < bestD) { best = nd; bestD = d; }
+        }
+        return best;
+      }
+      canvas.addEventListener("pointerdown", function (ev) {
+        canvas.setPointerCapture(ev.pointerId);
+        pointers[ev.pointerId] = evPos(ev);
+        moved = 0;
+        if (Object.keys(pointers).length === 2) {
+          var pts = Object.values(pointers);
+          pinchD = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+          dragNode = null; panning = null;
+          return;
+        }
+        var p = evPos(ev);
+        var nd = pick(p[0], p[1]);
+        if (nd) {
+          dragNode = nd;
+          var w = screenToWorld(p[0], p[1]);
+          nd.fx = w[0]; nd.fy = w[1];
+          simActive = true; settleFrames = 0;
+        } else {
+          panning = { sx: p[0], sy: p[1], cx: cam.x, cy: cam.y };
+        }
+        canvas.classList.add("dragging");
+      });
+      canvas.addEventListener("pointermove", function (ev) {
+        var p = evPos(ev);
+        if (pointers[ev.pointerId]) pointers[ev.pointerId] = p;
+        if (Object.keys(pointers).length === 2) {
+          var pts = Object.values(pointers);
+          var nd2 = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+          if (pinchD > 0) {
+            var cx = (pts[0][0] + pts[1][0]) / 2, cy = (pts[0][1] + pts[1][1]) / 2;
+            var wBefore = screenToWorld(cx, cy);
+            cam.k = Math.max(0.25, Math.min(3.2, cam.k * (nd2 / pinchD)));
+            var sAfter = worldToScreen(wBefore[0], wBefore[1]);
+            cam.x += cx - sAfter[0]; cam.y += cy - sAfter[1];
+            needDraw = true;
+          }
+          pinchD = nd2; moved += 3;
+          return;
+        }
+        if (dragNode) {
+          var w = screenToWorld(p[0], p[1]);
+          dragNode.fx = w[0]; dragNode.fy = w[1];
+          moved += Math.abs(ev.movementX || 0) + Math.abs(ev.movementY || 0);
+          needDraw = true;
+          return;
+        }
+        if (panning) {
+          cam.x = panning.cx + (p[0] - panning.sx);
+          cam.y = panning.cy + (p[1] - panning.sy);
+          moved += Math.abs(ev.movementX || 0) + Math.abs(ev.movementY || 0);
+          needDraw = true;
+          return;
+        }
+        var nd = pick(p[0], p[1]);
+        var newHover = nd ? nd.id : null;
+        if (newHover !== state.hovered) {
+          state.hovered = newHover;
+          canvas.style.cursor = nd ? "pointer" : "grab";
+          needDraw = true;
+        }
+        if (nd) {
+          var lbl = nd.ext ? "External reference" :
+            '<span class="tt-n">#' + nd.id + "</span> " + esc(nd.photo.title) +
+            '<br><span class="tt-d">' + esc(nd.photo.era) + " · " + shortDate(nd.photo.date) +
+            " · " + (degree(nd.id)) + " connections</span>";
+          tooltip.innerHTML = lbl;
+          tooltip.style.display = "block";
+          var tx = Math.min(p[0] + 14, W - 250);
+          var ty = Math.max(8, p[1] - 14);
+          tooltip.style.left = tx + "px";
+          tooltip.style.top = ty + "px";
+        } else {
+          tooltip.style.display = "none";
+        }
+      });
+      function endPointer(ev) {
+        delete pointers[ev.pointerId];
+        if (Object.keys(pointers).length < 2) pinchD = 0;
+        canvas.classList.remove("dragging");
+        if (dragNode) {
+          var wasClick = moved < 5;
+          var id = dragNode.id;
+          dragNode.fx = null; dragNode.fy = null;
+          dragNode = null;
+          if (wasClick) selectCover(id, true);
+          needDraw = true;
+          return;
+        }
+        if (panning) {
+          var wasClick2 = moved < 5;
+          panning = null;
+          if (wasClick2 && state.selected != null) closePanel();
+          needDraw = true;
+        }
+      }
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+      canvas.addEventListener("pointerleave", function () {
+        tooltip.style.display = "none";
+        if (state.hovered != null) { state.hovered = null; needDraw = true; }
+      });
+      canvas.addEventListener("wheel", function (ev) {
+        ev.preventDefault();
+        var p = evPos(ev);
+        var wBefore = screenToWorld(p[0], p[1]);
+        var f = Math.exp(-ev.deltaY * 0.0012);
+        cam.k = Math.max(0.25, Math.min(3.2, cam.k * f));
+        var sAfter = worldToScreen(wBefore[0], wBefore[1]);
+        cam.x += p[0] - sAfter[0];
+        cam.y += p[1] - sAfter[1];
+        needDraw = true;
+      }, { passive: false });
+
+      /* ---------- boot ---------- */
+      renderIndex();
+      resize();
+      fitCamera(false);
+      window.addEventListener("resize", resize);
+      if (window.matchMedia) {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq.addEventListener) mq.addEventListener("change", function () {
+          ERAS.forEach(function (e) { eraColor[e.name] = cssVar(e.css); });
+          requestDraw();
+        });
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
